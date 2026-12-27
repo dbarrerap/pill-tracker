@@ -3,26 +3,16 @@
 
 # Laravel Boost Guidelines
 
-The Laravel Boost guidelines are specifically curated by Laravel maintainers for this application. These guidelines should be followed closely to ensure the best experience when building Laravel applications.
-
 ## Foundational Context
 
-This application is a Laravel application and its main Laravel ecosystems package & versions are below. You are an expert with them all. Ensure you abide by these specific packages & versions.
+This application is a Laravel application running on PHP 8.4. Always use the APIs that match the installed major version of each package — do not assume a version.
 
-- php - 8.4
-- laravel/boost (BOOST) - v2
-- laravel/framework (LARAVEL) - v13
-- laravel/mcp (MCP) - v0
-- laravel/prompts (PROMPTS) - v0
-- laravel/pail (PAIL) - v1
-- laravel/pint (PINT) - v1
-- laravel/sail (SAIL) - v1
-- pestphp/pest (PEST) - v4
-- phpunit/phpunit (PHPUNIT) - v12
+Before relying on a package's API, confirm its installed version:
+- PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
 
 ## Skills Activation
 
-This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
+This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain — don't wait until you're stuck.
 
 ## Conventions
 
@@ -39,17 +29,9 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Stick to existing directory structure; don't create new base folders without approval.
 - Do not change the application's dependencies without approval.
 
-## Frontend Bundling
-
-- If the user doesn't see a frontend change reflected in the UI, it could mean they need to run `npm run build`, `npm run dev`, or `composer run dev`. Ask them.
-
 ## Documentation Files
 
 - You must only create documentation files if explicitly requested by the user.
-
-## Replies
-
-- Be concise in your explanations - focus on what's important rather than explaining obvious details.
 
 === boost rules ===
 
@@ -65,7 +47,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 ## Searching Documentation (IMPORTANT)
 
-- Always use `search-docs` before making code changes. Do not skip this step. It returns version-specific docs based on installed packages automatically.
+- Use `search-docs` before changes that depend on Laravel ecosystem APIs, behavior, configuration, or version-specific syntax. Skip it for copy-only edits and other changes where package documentation is irrelevant. Reuse sufficient results already in context instead of searching again.
 - Pass a `packages` array to scope results when you know which packages are relevant.
 - Use multiple broad, topic-based queries: `['rate limiting', 'routing rate limiting', 'routing']`. Expect the most relevant results first.
 - Do not add package names to queries because package info is already shared. Use `test resource table`, not `filament 4 test resource table`.
@@ -76,6 +58,10 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 2. Use `"quoted phrases"` for exact position matching: `"infinite scroll"` requires adjacent words in order.
 3. Combine words and phrases for mixed queries: `middleware "rate limit"`.
 4. Use multiple queries for OR logic: `queries=["authentication", "middleware"]`.
+
+## Project Rules
+
+- This project contains committed, area-grouped rules in `.ai/rules` when that directory exists, including path-scoped framework guidelines under `.ai/rules/boost`. Before you enter plan mode or create/edit any file, you MUST first: open @.ai/rules/index.md (it maps file globs to rule files), read every rule file whose globs cover the path(s) in scope, and run `grep -rin 'keyword' .ai/rules` to catch what a path match alone misses. Do not write code until you have read and are following every matching rule. If `.ai/rules` does not exist, continue without it.
 
 ## Artisan
 
@@ -106,6 +92,23 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - Laravel can be deployed using [Laravel Cloud](https://cloud.laravel.com/), which is the fastest way to deploy and scale production Laravel applications.
 
+=== herd rules ===
+
+# Laravel Herd
+
+- The application is served by Laravel Herd at `https?://[kebab-case-project-dir].test`. Use the `get-absolute-url` tool to generate valid URLs. Never run commands to serve the site. It is always available.
+- Use the `herd` CLI to manage services, PHP versions, and sites (e.g. `herd sites`, `herd services:start <service>`, `herd php:list`). Run `herd list` to discover all available commands.
+
+=== tests rules ===
+
+# Test Enforcement
+
+- Add or update tests for behavior and logic changes when a test provides meaningful regression coverage.
+- Pure copy, styling, and layout-only changes do not require new or updated tests.
+- When test coverage applies, run the affected tests and ensure they pass.
+- Test the changed behavior and its important failure modes, but do not add tests beyond them.
+- Read the `testing-best-practices` skill before writing tests.
+
 === laravel/core rules ===
 
 # Do Things the Laravel Way
@@ -132,9 +135,22 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Faker: Use methods such as `$this->faker->word()` or `fake()->randomDigit()`. Follow existing conventions whether to use `$this->faker` or `fake()`.
 - When creating tests, make use of `php artisan make:test [options] {name}` to create a feature test, and pass `--unit` to create a unit test. Most tests should be feature tests.
 
-## Vite Error
+=== laravel/v13 rules ===
 
-- If you receive an "Illuminate\Foundation\ViteException: Unable to locate file in Vite manifest" error, you can run `npm run build` or ask the user to run `npm run dev` or `composer run dev`.
+# Laravel 13
+
+- Use `search-docs` for version-specific Laravel documentation and code examples before changes that depend on Laravel APIs or behavior.
+- This project uses the streamlined Laravel 11+ structure: register middleware, exceptions, and routing in `bootstrap/app.php` and service providers in `bootstrap/providers.php`. There is no `app/Http/Kernel.php` or `app/Console/Kernel.php`, and commands in `app/Console/Commands/` auto-register.
+
+## Database
+
+- When modifying a column, the migration must include all of the attributes that were previously defined on the column. Otherwise, they will be dropped and lost.
+
+- Laravel allows limiting eagerly loaded records natively, without external packages: `$query->latest()->limit(10);`.
+
+### Models
+
+- Casts can and likely should be set in a `casts()` method on a model rather than the `$casts` property. Follow existing conventions from other models.
 
 === pint/core rules ===
 
@@ -145,105 +161,89 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 === pest/core rules ===
 
-## Pest
+# Pest
 
-- This project uses Pest for testing. Create tests: `php artisan make:test --pest {name}`.
-- The `{name}` argument should not include the test suite directory. Use `php artisan make:test --pest SomeFeatureTest` instead of `php artisan make:test --pest Feature/SomeFeatureTest`.
-- Run tests: `php artisan test --compact` or filter: `php artisan test --compact --filter=testName`.
-- Do NOT delete tests without approval.
+- This project uses Pest. Create tests with `php artisan make:test --pest {name}`.
+- Do not include the test suite directory in `{name}`. Use `SomeFeatureTest`, not `Feature/SomeFeatureTest`.
+- Read the `testing-best-practices` skill for guidance on coverage, naming, structure, dependency isolation, and review.
+- Do not delete tests or test files without approval. They are part of the application.
 
-=== nativephp/mobile rules ===
+## Running Tests
+
+- Run the narrowest set of tests that covers the change. Pass a file path or `--filter=testName` to `php artisan test --compact`.
+- Rerun a test after each change to it.
+- Run `vendor/bin/pest` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
+
+=== nativephp/mobile/core rules ===
 
 ## NativePHP Mobile
 
-- NativePHP Mobile is a Laravel package for building **fully native** iOS and Android apps with PHP. Screens are
-rendered as real SwiftUI (iOS) and Jetpack Compose (Android) UI — driven entirely by PHP via SuperNative components
-and EDGE Blade elements. A full PHP runtime runs directly on the device with SQLite — no web server required.
-- Documentation: `https://nativephp.com/docs/mobile/4/**`
-- IMPORTANT: Always activate the `nativephp-mobile` skill every time you work on any NativePHP functionality.
+- NativePHP Mobile builds **fully native** iOS and Android apps with Laravel. Screens render as SwiftUI and Jetpack
+  Compose, driven by PHP running on the device with SQLite. There is no web server.
+- IMPORTANT: activate the `nativephp-mobile` skill whenever you work on a NativePHP app, and the `nativephp-mobile-ui`
+  skill whenever you write or change a screen's Blade view.
+- Docs: if the `nativephp-docs` MCP tools are available, use them (`get_edge_component`, `search_docs`, `get_page`).
+  Otherwise fetch the page as markdown by adding `.md` to its URL:
+  `https://nativephp.com/docs/mobile/4/edge-components/list.md`. Read an element's page before using a prop you
+  haven't seen work: unknown attributes are dropped without an error.
 
-### Native UI First — Always
+### Native UI first
 
-**Always build screens with native UI: `NativeComponent` classes registered via `Route::native()`, rendering EDGE
-elements (`native:column`, `native:text`, `native:button`, …).** This is the way to build NativePHP apps.
+- A screen is a `NativeComponent` class in `app/NativeComponents`, a Blade view in `resources/views/native/` and a
+  `Route::native()` line in `routes/mobile.php`. `php artisan native:make Name` creates the class and the view.
+- Build every screen from EDGE elements (`<native:column>`, `<native:text>`, `<native:button>`, …). Never build new
+  screens as web views, Livewire or Inertia pages. If the user asks for one, build it natively and explain why; only
+  use `<native:webview>` if they insist. Suggest converting existing web-view screens (`nativephp-webview-to-native`
+  skill).
+- Every element is drawn by the `nativephp/mobile-ui` plugin, even `column` and `text`. It must be registered (see
+  plugins below): otherwise its elements (`button`, `list-item`, the inputs) throw "Unknown native element type", and
+  `column`, `row` and `text` silently draw plain or blank.
+- Text fields are `outlined-text-input`, `filled-text-input` and `bare-text-input`. There is no `text-input`.
+- Style with Tailwind classes in `class` / `:class` only. There is no `style` attribute.
+- Use theme tokens (`bg-theme-surface`, `text-theme-on-surface`, `bg-theme-primary/15`) from `config/native-ui.php`,
+  not hex colours, and font aliases from its `fonts` block (`font="headline"`), not font file names.
+- Use the chrome elements for bars (`<native:top-bar>`, `<native:bottom-nav>`, `<native:fab>`,
+  `<native:bottom-bar>`). Never draw a top bar or tab bar out of rows. Screens with a top bar or tab bar
+  get safe areas handled; other screens use `safe-area` classes.
+- Use `<native:icon>` for icons, never emoji in UI text unless the user asks for emoji.
+- One screen per route; move between them with `$this->navigate()` / `$this->back()`. Extract repeated rows and cards
+  into child components (any `NativeComponent` mounts as `<native:kebab-name>`), key them with a stable id, and mark
+  list rows `#[Memo]`. Use `<native:list>` for long lists and `$this->async()` for slow work.
 
-- Never scaffold new screens as web views, Blade-over-WebView pages, Livewire components, or Inertia pages.
-- The web view (the `native:web-view` element) is a legacy/edge-case escape hatch for embedding web content — never the
-  foundation of a screen. If the user asks for a webview-based screen, build it natively with EDGE instead and
-  explain why; only fall back to the web view if they explicitly insist.
-- If the app contains legacy webview screens, proactively suggest converting them to native UI (see the
-  `nativephp-webview-to-native` skill).
-- Style EDGE elements with Tailwind utility classes via `class="..."` / `:class="..."` only — never inline
-  CSS `style="..."` attributes or ad-hoc styling props.
-- Use `native:icon` (SF Symbols on iOS, Material Icons on Android) for iconography — never emoji characters in
-  UI text, labels, or buttons, unless the user explicitly asks for emojis. Prefer the typed icon enums
-  (`App\Icons\Ios`, `App\Icons\Android`, `App\Icons\AndroidOutlined`) bound via the `:ios` / `:android`
-  attributes, e.g. `:ios="Ios::Gearshape" :android="Android::Settings"`, importing each enum into the view with
-  Blade's use directive first. The enums are generated, not shipped — if `app/Icons/` doesn't exist yet, run
-  `php artisan native-ui:generate-icons` first (safe to run yourself).
+### Check your work
 
-### When a Capability Is Missing
+- Test screens with Pest and `Native\Mobile\Testing\Native::test()`. It needs no device and runs in seconds.
+- When a change needs a device, build it yourself against a booted simulator or running emulator:
+  `php artisan native:run ios <UDID> --no-tty -n` (or `android <SERIAL>`). It returns once the app is launched.
+  `xcrun simctl list devices booted` and `adb devices` list them. If none is running, say so and give the command.
+- Leave `--watch`, `native:watch` (they never exit), release builds, signing, `native:package` and store uploads to
+  the user unless they ask.
 
-If the app needs native functionality or a UI component that core and `native-ui` don't provide:
+### Plugins
 
-1. **Look for an existing plugin first.** Check the plugin marketplace (`https://plugins.nativephp.com`) and the
-   official core plugins. (If a marketplace-lookup MCP tool is available in your session, use it.)
-2. **If no plugin exists, build a custom plugin** with `php artisan native:plugin:create` — plugins bundle
-   Swift/Kotlin bridge functions, events, permissions, and can even ship their own native EDGE components.
-3. **Never fall back to the web view to fill a native gap.** A missing capability is a reason to write a plugin,
-   not a reason to build a webview screen.
+- Native features beyond Device, Dialog, File and System (camera, biometrics, push, …) are plugins. Check the
+  marketplace (`https://nativephp.com/plugins`, or the `search_plugins` MCP tool) before building one with
+  `php artisan native:plugin:create`. A missing native feature is never a reason to fall back to a web view.
+- Installing a plugin takes four steps, then a rebuild:
+  1. `composer require vendor/plugin-name`
+  2. `php artisan vendor:publish --tag=nativephp-plugins-provider` (once per app)
+  3. `php artisan native:plugin:register vendor/plugin-name`
+  4. `php artisan native:plugin:list` to check it shows as registered
 
-### Installing Plugins — Always Register and Verify
+### Data
 
-Requiring a plugin with Composer is NOT enough — an installed-but-unregistered plugin does nothing. Every plugin
-install must follow all three steps:
+- SQLite is the only database. Migrations run on every app start, and there is no `db:seed` on device: seed from a
+  migration's `up()` (call a Seeder class from there if it helps). Seed migrations must be safe on fresh installs and
+  on upgrades of existing user data.
 
-1. `composer require vendor/plugin-name`
-2. `php artisan vendor:publish --tag=nativephp-plugins-provider` — publishes the app's `NativeServiceProvider`
-   (needed once, before the first plugin registration; harmless to re-run)
-3. `php artisan native:plugin:register vendor/plugin-name` — adds it to the `NativeServiceProvider`
-4. `php artisan native:plugin:list` — verify it shows as registered
+### Security
 
-Then tell the user to rebuild with `php artisan native:run` (native code only compiles in at build time — do not
-run this yourself). If `native:run` warns "The following plugins are installed but not registered", go back to
-step 3.
+- Web-view script can reach PHP, so treat anything a web view can reach as untrusted input.
+- Never `unserialize()` bytes the app didn't create and authenticate. Sign or encrypt serialized values with the app
+  key (`app('encrypter')->getKey()`) when you write them, verify or decrypt before you unserialize, and drop anything
+  that doesn't match. Prefer `json_encode` / `json_decode` when you don't need PHP objects.
 
-### Database Seeding — Always via Migrations
-
-On-device there is no `db:seed` — NativePHP runs **migrations** on app start (once each, tracked, versioned).
-Whenever asked to seed the database, use the migration trick: create a dedicated migration
-(`php artisan make:migration seed_app_settings`) and put the inserts in `up()`. If a Seeder class helps organize
-the data, still create it — but invoke it **from the migration's `up()`** (e.g. `(new CategorySeeder)->run()`),
-never rely on `db:seed` being run. Seed migrations must be safe for both fresh installs and updates of existing
-user databases.
-
-### Build Commands — Tell the User, Never Run
-
-**CRITICAL: Never execute any of these commands yourself. Always instruct the user to run them manually in their
-terminal.**
-
-| Command | Purpose |
-|---|---|
-| `php artisan native:run ios` | Compile and run on iOS simulator/device |
-| `php artisan native:run android` | Compile and run on Android emulator/device |
-| `php artisan native:run ios --watch` | Build, deploy, then start hot reload — all in one |
-| `php artisan native:watch` | Hot reload (watch for file changes) |
-| `php artisan native:open` | Open project in Xcode or Android Studio |
-| `php artisan native:install` | Install/upgrade the native shell |
-
-Notes:
-- The `./native` shortcut wraps the `native:` namespace (`./native run`, `./native watch`).
-- The Vite dev server is **opt-in** in v4: add `--vite` to `native:run`/`native:watch` only when the app actually
-  uses JS/CSS HMR. Native UI screens hot-reload without Vite.
-- `npm run build -- --mode=ios|android` is only needed for apps with web-view assets — not for native UI screens.
-
-**Always ask which platform before giving any build or run command.** If the user hasn't specified iOS or Android,
-ask: "Which platform do you want to build/test on — iOS or Android?" Never assume a platform.
-
-When the platform is confirmed, give the relevant command(s) above and tell the user to run it in their terminal.
-Do not run it yourself.
-
-=== nativephp/mobile-browser rules ===
+=== nativephp/mobile-browser/core rules ===
 
 ## nativephp/browser
 
@@ -293,34 +293,76 @@ await browser.auth('https://provider.com/oauth/authorize?client_id=123&redirect_
 - **`open()`**: Use when full browser features are required for complex web applications
 - **`auth()`**: Implement OAuth authentication flows with secure, automatic redirect handling
 
-=== nativephp/native-ui rules ===
+=== nativephp/mobile-ui/core rules ===
 
-## nativephp/native-ui
+## nativephp/mobile-ui
 
 Native UI components for NativePHP Mobile. Every element renders as a real
 platform primitive — Material3 on Android, SwiftUI on iOS — not a webview
 widget. Elements are declared in Blade with `<native:*>` tags or built
-programmatically with the fluent `Nativephp\NativeUi\Elements\*` API; both
+programmatically with the fluent `Native\Mobile\UI\Elements\*` API; both
 paths serialize to the same wire tree.
 
 ### Core rules
 
 - Visual styling is theme-driven ("Model 3"): buttons, inputs, toggles, and
   other controls take their colors, radii, and typography from the theme
-  (`Nativephp\NativeUi\Theme`). Use semantic props like `variant="primary"`
+  (`Native\Mobile\UI\Theme`). Use semantic props like `variant="primary"`
   instead of per-instance colors — per-instance visual overrides on these
   controls are intentionally ignored.
 - Bind state with `native:model="property"` (works on toggle, checkbox, chip,
   slider, select, radio-group, button-group, tab-row, and the text inputs).
   Use `.live` / `.blur` / `.debounce.Xms` modifiers to control sync frequency.
-- Wire callbacks with event attributes (`@press`, `@change`, `@submit`,
+- Wire callbacks with event attributes (`@tap`, `@change`, `@submit`,
   `@dismiss`) pointing at public methods on the component.
+- Image sources — `<native:image src>`, and `leadingAvatar` / `leadingImage`
+  on `<native:list-item>` — all resolve the same way: a remote URL
+  (`https://…`), a device file path (`/var/mobile/…/photo.jpg`, what the
+  camera and gallery hand you), or a RELATIVE path, which resolves against the
+  app's `public/` directory on device — `src="img/logo.png"` renders
+  `public/img/logo.png`. Unlike the web, a leading slash means a device
+  filesystem path, NOT the public root: write `img/logo.png`, never
+  `/img/logo.png`.
+- Text inputs also take `@selectionChange` for caret / selection reporting:
+  the handler is called as `method(string $text, int $selectionStart, int
+  $selectionEnd)` with offsets in Unicode code points (`start === end` for a
+  plain caret). Events are coalesced natively (150ms default; tune with
+  `selection-debounce-ms`). Never fired on `secure` inputs. Use it for
+  typeahead / mention triggers where `@change` can't tell you *where* the
+  user is typing.
+- Each `@selectionChange` event carries the FULL current text and costs a
+  component re-render, independent of the `native:model` sync mode — don't
+  reach for it when plain `@change` would do.
+- Add `revealable` alongside `secure` for the in-field eye that lets the user
+  check what they typed. It is native-only — tapping it never round-trips to
+  PHP and never touches the bound value — so don't hand-roll a Show / Hide
+  button bound to a component property. Honored on `outlined-text-input` and
+  `filled-text-input`; `bare-text-input` draws no chrome, so supply your own
+  control there.
+- `<native:date-picker>` handles dates, times, and both. Set `mode` to
+  `date` (default), `time`, or `datetime`. Values are always wall-clock ISO
+  strings — `2026-07-25`, `14:30`, `2026-07-25T14:30` — never offsets or
+  epoch numbers, so they feed straight into `Carbon::parse()`. `value`,
+  `min`, and `max` also accept any `DateTimeInterface`.
+- On the picker, `timezone` (IANA) names the calendar the user picks in and
+  never rewrites the value; `locale` (BCP-47) is display-only. Use
+  `picker-style` = `compact` (default) / `inline` / `wheel` (NOT `display`,
+  which is flex/layout display). `title`,
+  `confirm-label`, and `cancel-label` are Android-only dialog chrome — pass
+  translated strings. `min`/`max` are NOT supported for `mode="time"` (they
+  throw), and sync-mode modifiers (`native:model.blur`) throw too — a picker
+  always commits on selection.
+- In tests, drive pickers with the `pickDate()` / `pickTime()` /
+  `pickDateTime()` / `clearPicker()` macros and assert with
+  `assertPicker()` / `assertPickerValue()` / `assertPickerEmpty()`.
 
 <code-snippet name="Declaring native elements in Blade" lang="blade">
 <native:column class="gap-4 p-4">
     <native:outlined-text-input label="Email" native:model.blur="email" />
+    <native:outlined-text-input label="Message" native:model="message" @selectionChange="onCaretMove" />
+    <native:date-picker label="Starts" mode="datetime" native:model="startsAt" />
     <native:toggle label="Notifications" native:model="notify" />
-    <native:button variant="primary" @press="save">Save</native:button>
+    <native:button variant="primary" @tap="save">Save</native:button>
 </native:column>
 </code-snippet>
 
@@ -339,9 +381,28 @@ paths serialize to the same wire tree.
   and `bg-theme-*` / `text-theme-*` / `border-theme-*` classes emit both
   modes automatically. This works for Blade-declared AND programmatically
   built elements (`Element->class()`).
+- The theme token map is open-ended: add any semantic role your design
+  needs (`success`, `warning`, `outline-variant`, …) to both `light` and
+  `dark` blocks and the matching `*-theme-*` classes resolve immediately —
+  never fall back to hardcoded hex for a missing role.
+- `success`/`on-success` and `outline-variant` are first-class tokens: the
+  native theme stores parse them (with fallbacks), and `variant="success"`
+  works on `<native:button>` and `<native:badge>` for confirm / "safe to
+  proceed" actions — prefer it over green hex or misusing `primary`.
+- Theme classes accept opacity modifiers like every other color class:
+  `bg-theme-primary/15` is the tonal-fill idiom (alpha applies to the dark
+  companion too).
+- In PHP — layout chrome builders (`->activeColor()`, `->backgroundColor()`),
+  dynamic styling — read tokens with the appearance-aware `theme()` helper
+  (`theme('primary')`) instead of raw `config()` paths or pasted hex.
 - Disabled controls use the `surface-variant` (fill) + `on-surface-variant`
   (label) tokens on both platforms — tune disabled contrast by adjusting
   those two tokens, not per-component.
+- `outlined-text-input` has NO fill by default — its box is transparent, so on
+  a colored screen it stops reading as a field. Declare the optional
+  `input-fill` / `on-input` token pair to give it one; `on-input` recolors
+  everything drawn inside the box. Do not reach for `surface` / `surface-variant`
+  for this, or every card moves with the field.
 - Buttons render their variant token solid; for a softer tonal fill set
   opacity on the token itself (e.g. `'secondary' => 'fuchsia-500/70'`).
 - `<native:icon>` accepts platform enum overrides as attributes —
@@ -368,13 +429,20 @@ paths serialize to the same wire tree.
   (iOS registers them by PostScript name, Android loads from `assets/fonts/`);
   an unresolved name falls back to the system font. Font size/weight still come
   from `text-*` / `font-*` classes and the theme.
-- **Downloading fonts.** `php artisan native:font Lobster` (or `"Rock Salt"`,
-  multiple families, `--weights=400,700`, `--italic`) downloads Google Fonts
-  into `resources/fonts/` with ready-to-use token names — no API key.
-- **App-wide default font.** Set the theme's `font-family` token in
-  `config/native-ui.php` to a bundled token (e.g. `'Inter-Regular'`) to apply
-  it everywhere; per-element `font` attributes and `font-serif`/`font-mono`
-  classes still win. `native:font --default` sets it for you.
+- **Downloading fonts.** `php artisan native:font Lobster` (or
+  `native:font "Rock Salt"`) downloads one Google Fonts family into
+  `resources/fonts/` with ready-to-use token names — no API key. Interactively
+  pick styles; non-interactively only Regular is fetched when available.
+  Useful flags: `--default` (set as app-wide default), `--force` (overwrite
+  files / skip reset confirm), `--clear-cache`, `--reset` (wipe bundled fonts
+  when present and restore `fonts.default` to `System`).
+- **Font aliases + app-wide default.** Name fonts semantically in
+  `config/native-ui.php`: `'fonts' => ['default' => 'Inter-Regular',
+  'accent' => 'DynaPuff-Regular']`. Use an alias anywhere a font token works
+  (`font="accent"`, chrome `->font()`, layout `$font`); the `default` alias
+  applies app-wide (superseding the older `font-family` token). Per-element
+  `font` attributes and `font-serif`/`font-mono` classes still win over the
+  default. `native:font Inter --default` sets it for you.
 - **Line height (leading).** `leading-none|tight|snug|normal|relaxed|loose`
   (unitless multipliers of the font size), plus arbitrary `leading-[1.4]`
   (multiplier) and `leading-[24px]` (absolute). Applies to `<native:text>` and
@@ -416,13 +484,13 @@ Android). Both are also available fluently as `->a11yLabel()` / `->a11yHint()`.
   automatically — don't hardcode layouts that break at larger type sizes.
 
 <code-snippet name="Accessible icon-only controls" lang="blade">
-<native:button icon="trash" a11y-label="Delete draft" a11y-hint="Deletes the draft permanently" @press="deleteDraft" />
+<native:button icon="trash" a11y-label="Delete draft" a11y-hint="Deletes the draft permanently" @tap="deleteDraft" />
 <native:icon name="checkmark.seal" a11y-label="Verified" />
 <native:list-item headline="Team meeting" trailingIconButton="ellipsis" trailing-a11y-label="More options" />
 </code-snippet>
 
 <code-snippet name="Fluent a11y API" lang="php">
-use Nativephp\NativeUi\Elements\Button;
+use Native\Mobile\UI\Elements\Button;
 
 Button::make()
     ->icon('plus')
