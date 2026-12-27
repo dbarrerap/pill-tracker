@@ -23,4 +23,9 @@ return [
         'privacy_note' => 'Tus datos se guardan solo en este dispositivo.',
         'localization_note' => 'Disponible en español e inglés.',
     ],
+    'language' => 'Idioma',
+    'languages' => [
+        'es' => 'Español',
+        'en' => 'English',
+    ],
 ];

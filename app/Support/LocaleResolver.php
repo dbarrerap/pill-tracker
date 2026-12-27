@@ -5,6 +5,44 @@ namespace App\Support;
 class LocaleResolver
 {
     /**
+     * Get the configured application locales.
+     *
+     * @return list<string>
+     */
+    public function supported(): array
+    {
+        $locales = [];
+
+        foreach ([config('app.locale'), ...(array) config('nativephp.supported_locales', [])] as $locale) {
+            if (is_string($locale) && trim($locale) !== '' && ! in_array($locale, $locales, true)) {
+                $locales[] = $locale;
+            }
+        }
+
+        return $locales;
+    }
+
+    /**
+     * Determine whether the locale is configured for the application.
+     */
+    public function isSupported(?string $locale): bool
+    {
+        if ($locale === null || trim($locale) === '') {
+            return false;
+        }
+
+        $tag = $this->normalize($locale);
+
+        foreach ($this->supported() as $supported) {
+            if ($this->normalize($supported) === $tag) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Resolve a supported application locale from a device language tag.
      *
      * Device tags are BCP 47 values such as "es-MX" or "en-US". When the full
@@ -17,14 +55,7 @@ class LocaleResolver
             return null;
         }
 
-        $supported = array_values(array_filter(
-            array_unique([
-                config('app.locale'),
-                ...(array) config('nativephp.supported_locales', []),
-            ]),
-            fn (mixed $locale): bool => is_string($locale) && trim($locale) !== '',
-        ));
-
+        $supported = $this->supported();
         $tag = $this->normalize($deviceLanguage);
 
         foreach ($supported as $locale) {

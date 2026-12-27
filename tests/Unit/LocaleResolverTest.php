@@ -41,3 +41,20 @@ it('always supports the base app locale', function () {
 
     expect(app(LocaleResolver::class)->resolve('es-AR'))->toBe('es');
 });
+
+it('lists each configured locale once', function () {
+    config(['nativephp.supported_locales' => ['en', 'es', 'es', '']]);
+
+    expect(app(LocaleResolver::class)->supported())->toBe(['es', 'en']);
+});
+
+it('checks whether a locale can be selected for the app', function (string $locale, bool $expected) {
+    expect(app(LocaleResolver::class)->isSupported($locale))->toBe($expected);
+})->with([
+    'spanish' => ['es', true],
+    'english' => ['en', true],
+    'case insensitive' => ['EN', true],
+    'regional tag' => ['es-MX', false],
+    'unsupported' => ['fr', false],
+    'empty' => ['', false],
+]);
