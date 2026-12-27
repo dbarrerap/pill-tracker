@@ -38,3 +38,46 @@ export function CalendarIcon(props: IconProps) {
         </svg>
     );
 }
+
+export function ScaleIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M8 9a4 4 0 0 1 8 0M12 9v4" />
+        </svg>
+    );
+}
+
+export function PlusIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <path d="M12 5v14M5 12h14" />
+        </svg>
+    );
+}
+
+export function ArrowLeftIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <path d="m12 19-7-7 7-7M19 12H5" />
+        </svg>
+    );
+}
+
+export function CheckCircleIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <path d="m9 11 3 3L22 4" />
+        </svg>
+    );
+}
+
+export function AlertTriangleIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+            <path d="M12 9v4M12 17h.01" />
+        </svg>
+    );
+}

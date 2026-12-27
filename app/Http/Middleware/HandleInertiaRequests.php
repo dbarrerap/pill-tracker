@@ -41,6 +41,9 @@ class HandleInertiaRequests extends Middleware
             'locale' => app()->getLocale(),
             'supportedLocales' => app(LocaleResolver::class)->supported(),
             'translations' => trans('app'),
+            'flash' => [
+                'success' => fn () => $request->session()->get('success'),
+            ],
         ];
     }
 }
