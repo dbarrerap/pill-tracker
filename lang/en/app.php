@@ -48,7 +48,6 @@ return [
     'dashboard' => [
         'low_stock_title' => 'Low stock',
         'low_stock_hint' => 'These medications are at or below their minimum stock.',
-        'low_stock_empty' => 'All of your inventory is above its minimum stock.',
         'low_stock_item' => ':current of :minimum',
         'medications_count' => ':count in inventory',
         'low_stock_count' => ':count low on stock',

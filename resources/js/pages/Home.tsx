@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { AlertTriangleIcon, CalendarIcon, CheckCircleIcon, HeartPulseIcon, PillIcon, ScaleIcon } from '../components/Icons';
+import { AlertTriangleIcon, CalendarIcon, HeartPulseIcon, PillIcon, ScaleIcon } from '../components/Icons';
 import { AppLayout } from '../layouts/AppLayout';
 import { formatDateTime, formatWeight } from '../lib/format';
 import { useTranslation } from '../lib/i18n';
@@ -42,30 +42,25 @@ export default function Home({ lowStockMedications, stats, latestWeight, latestH
                     </p>
                 </section>
 
-                <section aria-labelledby="low-stock-heading" className={cardClass}>
-                    <div className="flex items-start gap-3">
-                        <span
-                            aria-hidden="true"
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
-                        >
-                            <AlertTriangleIcon className="h-5 w-5" />
-                        </span>
-                        <div>
-                            <h2 id="low-stock-heading" className="text-base font-bold text-slate-900 dark:text-white">
-                                {t('dashboard.low_stock_title')}
-                            </h2>
-                            <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
-                                {t('dashboard.low_stock_hint')}
-                            </p>
+                {lowStockCount > 0 ? (
+                    <section aria-labelledby="low-stock-heading" className={cardClass}>
+                        <div className="flex items-start gap-3">
+                            <span
+                                aria-hidden="true"
+                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+                            >
+                                <AlertTriangleIcon className="h-5 w-5" />
+                            </span>
+                            <div>
+                                <h2 id="low-stock-heading" className="text-base font-bold text-slate-900 dark:text-white">
+                                    {t('dashboard.low_stock_title')}
+                                </h2>
+                                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+                                    {t('dashboard.low_stock_hint')}
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    {lowStockMedications.length === 0 ? (
-                        <p className="mt-4 flex items-start gap-2 rounded-xl bg-emerald-50 px-3.5 py-3 text-sm font-medium text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
-                            <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                            <span>{t('dashboard.low_stock_empty')}</span>
-                        </p>
-                    ) : (
                         <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
                             {lowStockMedications.map((medication) => (
                                 <li key={medication.id} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
@@ -93,8 +88,8 @@ export default function Home({ lowStockMedications, stats, latestWeight, latestH
                                 </li>
                             ))}
                         </ul>
-                    )}
-                </section>
+                    </section>
+                ) : null}
 
                 <section className="grid gap-3 sm:grid-cols-2">
                     <article className={`${cardClass} flex flex-col`}>
@@ -112,9 +107,11 @@ export default function Home({ lowStockMedications, stats, latestWeight, latestH
                         <p className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
                             {t('dashboard.medications_count', { count: stats.medications })}
                         </p>
-                        <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
-                            {t('dashboard.low_stock_count', { count: lowStockCount })}
-                        </p>
+                        {lowStockCount > 0 ? (
+                            <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+                                {t('dashboard.low_stock_count', { count: lowStockCount })}
+                            </p>
+                        ) : null}
                         <Link href="/medications/create" className={`mt-4 ${actionLinkClass}`}>
                             {t('dashboard.add_medication')}
                         </Link>
