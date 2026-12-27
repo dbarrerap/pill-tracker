@@ -112,8 +112,6 @@ return [
 
     'fonts' => [
         'default' => 'System',
-        'accent' => 'Archivo+Black-Regular',
-        'lobster' => 'Lobster+Two-Regular',
     ],
 
 ];

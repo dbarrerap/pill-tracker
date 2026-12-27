@@ -4,27 +4,34 @@ namespace App\NativeComponents;
 
 use Illuminate\View\View;
 use Native\Mobile\Edge\NativeComponent;
-use Native\Mobile\Facades\Browser;
 
 class Home extends NativeComponent
 {
-    public function openDocs(): void
-    {
-        Browser::inApp('https://nativephp.com/docs/mobile');
-    }
-
-    public function openDiscord(): void
-    {
-        Browser::open('https://discord.gg/nativephp');
-    }
-
-    public function openGitHub(): void
-    {
-        Browser::open('https://github.com/NativePHP');
-    }
+    /**
+     * Icons mapped to both SF Symbols and Material Icons by NativePHP.
+     *
+     * @var array<string, string>
+     */
+    protected const MODULE_ICONS = [
+        'medications' => 'inventory',
+        'vitals' => 'heart',
+        'appointments' => 'calendar',
+    ];
 
     public function render(): View
     {
-        return view('native.home');
+        $modules = collect(__('app.home.modules'))
+            ->map(fn (array $module, string $key): array => [
+                'key' => $key,
+                'icon' => self::MODULE_ICONS[$key] ?? 'info',
+                'title' => $module['title'],
+                'description' => $module['description'],
+            ])
+            ->values()
+            ->all();
+
+        return view('native.home', [
+            'modules' => $modules,
+        ]);
     }
 }

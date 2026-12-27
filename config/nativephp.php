@@ -147,6 +147,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Supported Locales
+    |--------------------------------------------------------------------------
+    |
+    | The languages offered in each platform's per-app language picker and in
+    | the app store listings. The base app locale (config('app.locale')) is
+    | always included first. Translations live in Laravel's lang/ directory.
+    |
+    */
+
+    'supported_locales' => ['es', 'en'],
+
+    /*
+    |--------------------------------------------------------------------------
     | Environment Keys to Clean Up
     |--------------------------------------------------------------------------
     |

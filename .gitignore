@@ -27,3 +27,6 @@ Thumbs.db
 # Vibe service (deployed separately from R2)
 vibe-service/
 public/vibe/
+
+# NativePHP generated native projects (ephemeral; rebuilt by `php artisan native:install`)
+/nativephp
