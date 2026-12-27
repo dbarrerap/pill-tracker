@@ -23,6 +23,11 @@ return [
         'privacy_note' => 'Your data stays on this device only.',
         'localization_note' => 'Available in Spanish and English.',
     ],
+    'medications' => [
+        'errors' => [
+            'insufficient_stock' => 'There are not enough units in stock to record that intake.',
+        ],
+    ],
     'language' => 'Language',
     'languages' => [
         'es' => 'Español',

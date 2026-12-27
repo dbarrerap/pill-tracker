@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 /*
@@ -14,7 +16,7 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
+    ->use(LazilyRefreshDatabase::class)
     ->in('Feature');
 
 /*
@@ -43,7 +45,19 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * Run an operation that must fail validation and return its error messages.
+ *
+ * @param  Closure(): mixed  $callback
+ * @return array<string, list<string>>
+ */
+function validationErrors(Closure $callback): array
 {
-    // ..
+    try {
+        $callback();
+    } catch (ValidationException $exception) {
+        return $exception->errors();
+    }
+
+    test()->fail('Expected a validation exception, but none was thrown.');
 }

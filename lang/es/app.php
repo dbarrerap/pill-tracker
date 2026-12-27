@@ -23,6 +23,11 @@ return [
         'privacy_note' => 'Tus datos se guardan solo en este dispositivo.',
         'localization_note' => 'Disponible en español e inglés.',
     ],
+    'medications' => [
+        'errors' => [
+            'insufficient_stock' => 'No hay suficientes unidades en inventario para registrar esa toma.',
+        ],
+    ],
     'language' => 'Idioma',
     'languages' => [
         'es' => 'Español',

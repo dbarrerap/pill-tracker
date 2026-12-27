@@ -1,0 +1,34 @@
+<?php
+
+return [
+    'date' => 'El campo :attribute debe ser una fecha válida.',
+    'integer' => 'El campo :attribute debe ser un número entero.',
+    'max' => [
+        'numeric' => 'El campo :attribute no debe ser mayor que :max.',
+        'string' => 'El campo :attribute no debe tener más de :max caracteres.',
+    ],
+    'min' => [
+        'numeric' => 'El campo :attribute debe ser al menos :min.',
+        'string' => 'El campo :attribute debe tener al menos :min caracteres.',
+    ],
+    'numeric' => 'El campo :attribute debe ser un número.',
+    'required' => 'El campo :attribute es obligatorio.',
+    'string' => 'El campo :attribute debe ser texto.',
+    'attributes' => [
+        'bpm' => 'frecuencia cardiaca (lpm)',
+        'dosage' => 'dosis',
+        'doctor_name' => 'médico tratante',
+        'initial_stock' => 'stock inicial',
+        'location' => 'lugar',
+        'measured_at' => 'fecha de medición',
+        'minimum_stock' => 'stock mínimo',
+        'name' => 'nombre',
+        'new_stock' => 'stock nuevo',
+        'notes' => 'notas',
+        'occurred_at' => 'fecha',
+        'quantity' => 'cantidad',
+        'scheduled_at' => 'fecha de la cita',
+        'specialty' => 'especialidad',
+        'weight_kg' => 'peso (kg)',
+    ],
+];

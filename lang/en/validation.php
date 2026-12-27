@@ -1,0 +1,34 @@
+<?php
+
+return [
+    'date' => 'The :attribute field must be a valid date.',
+    'integer' => 'The :attribute field must be an integer.',
+    'max' => [
+        'numeric' => 'The :attribute field must not be greater than :max.',
+        'string' => 'The :attribute field must not be greater than :max characters.',
+    ],
+    'min' => [
+        'numeric' => 'The :attribute field must be at least :min.',
+        'string' => 'The :attribute field must be at least :min characters.',
+    ],
+    'numeric' => 'The :attribute field must be a number.',
+    'required' => 'The :attribute field is required.',
+    'string' => 'The :attribute field must be a string.',
+    'attributes' => [
+        'bpm' => 'heart rate (bpm)',
+        'dosage' => 'dosage',
+        'doctor_name' => 'attending doctor',
+        'initial_stock' => 'initial stock',
+        'location' => 'location',
+        'measured_at' => 'measurement date',
+        'minimum_stock' => 'minimum stock',
+        'name' => 'name',
+        'new_stock' => 'new stock',
+        'notes' => 'notes',
+        'occurred_at' => 'date',
+        'quantity' => 'quantity',
+        'scheduled_at' => 'appointment date',
+        'specialty' => 'specialty',
+        'weight_kg' => 'weight (kg)',
+    ],
+];
