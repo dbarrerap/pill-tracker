@@ -43,6 +43,7 @@ return [
         'medications' => 'Medicamentos',
         'weight' => 'Peso',
         'heart_rate' => 'Ritmo cardiaco',
+        'vitals' => 'Signos vitales',
         'appointments' => 'Citas',
     ],
     'dashboard' => [

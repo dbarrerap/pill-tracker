@@ -12,6 +12,16 @@ const baseProps = {
     'aria-hidden': true,
 } as const;
 
+export function HomeIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <path d="m3 10.5 9-7 9 7" />
+            <path d="M5 9.5V21h14V9.5" />
+            <path d="M9.5 21v-6h5v6" />
+        </svg>
+    );
+}
+
 export function PillIcon(props: IconProps) {
     return (
         <svg {...baseProps} {...props}>

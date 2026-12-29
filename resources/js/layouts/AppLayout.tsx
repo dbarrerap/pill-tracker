@@ -10,7 +10,7 @@ export function AppLayout({ children }: PropsWithChildren) {
 
     return (
         <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
-            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 pb-10 pt-5 sm:px-8 sm:pb-14 sm:pt-8">
+            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 pt-5 pb-28 sm:px-8 sm:pt-8 sm:pb-14">
                 <header className="flex items-center justify-between gap-3">
                     <Link
                         href="/"

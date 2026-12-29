@@ -43,6 +43,7 @@ return [
         'medications' => 'Medications',
         'weight' => 'Weight',
         'heart_rate' => 'Heart rate',
+        'vitals' => 'Vital signs',
         'appointments' => 'Appointments',
     ],
     'dashboard' => [
