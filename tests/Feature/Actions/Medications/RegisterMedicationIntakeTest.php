@@ -71,6 +71,43 @@ it('rejects an intake larger than the available stock without changing records',
     $this->assertDatabaseCount('medication_stock_movements', 0);
 });
 
+it('accepts an intake time equal to now', function () {
+    $this->freezeTime();
+    $now = now();
+
+    $medication = Medication::factory()->create(['current_stock' => 10]);
+
+    $updated = app(RegisterMedicationIntake::class)->handle($medication, [
+        'quantity' => 2,
+        'occurred_at' => $now->toIso8601String(),
+    ]);
+
+    $movement = $updated->stockMovements()->sole();
+
+    expect($updated->current_stock)->toBe(8)
+        ->and($movement->occurred_at->toDateTimeString())->toBe($now->toDateTimeString());
+});
+
+it('rejects a future intake time without changing records', function () {
+    $this->freezeTime();
+
+    $medication = Medication::factory()->create(['current_stock' => 10]);
+
+    $errors = validationErrors(fn () => app(RegisterMedicationIntake::class)->handle($medication, [
+        'quantity' => 2,
+        'occurred_at' => now()->addMinute()->toIso8601String(),
+    ]));
+
+    expect($errors)->toHaveKey('occurred_at')
+        ->and($errors['occurred_at'][0])->toBe('El campo fecha no puede estar en el futuro.');
+
+    $this->assertDatabaseHas('medications', [
+        'id' => $medication->id,
+        'current_stock' => 10,
+    ]);
+    $this->assertDatabaseCount('medication_stock_movements', 0);
+});
+
 it('rejects non-positive intake quantities', function (int $quantity) {
     $medication = Medication::factory()->create(['current_stock' => 10]);
 

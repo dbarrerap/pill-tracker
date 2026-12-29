@@ -18,7 +18,7 @@ class RestockMedication
     {
         $validated = Validator::make($data, [
             'quantity' => ['required', 'integer', 'min:1'],
-            'occurred_at' => ['nullable', 'date'],
+            'occurred_at' => ['nullable', 'date', 'before_or_equal:now'],
             'notes' => ['nullable', 'string', 'max:2000'],
         ])->validate();
 

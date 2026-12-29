@@ -77,6 +77,32 @@ it('rejects an intake larger than the available stock with a localized error', f
     $this->assertDatabaseCount('medication_stock_movements', 0);
 });
 
+it('rejects stock movements with a future date', function (string $routeName, array $payload) {
+    $this->freezeTime();
+
+    $medication = Medication::factory()->create(['current_stock' => 10]);
+
+    $this->from(route('medications.show', $medication))
+        ->post(route($routeName, $medication), [
+            ...$payload,
+            'occurred_at' => now()->addMinute()->toIso8601String(),
+        ])
+        ->assertRedirect(route('medications.show', $medication))
+        ->assertSessionHasErrors([
+            'occurred_at' => 'El campo fecha no puede estar en el futuro.',
+        ]);
+
+    $this->assertDatabaseHas('medications', [
+        'id' => $medication->id,
+        'current_stock' => 10,
+    ]);
+    $this->assertDatabaseCount('medication_stock_movements', 0);
+})->with([
+    'intake' => ['medications.stock.intake', ['quantity' => 2]],
+    'restock' => ['medications.stock.restock', ['quantity' => 5]],
+    'adjust' => ['medications.stock.adjust', ['new_stock' => 6]],
+]);
+
 it('restocks a medication and records the movement', function () {
     $medication = Medication::factory()->create(['current_stock' => 10]);
 

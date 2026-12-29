@@ -52,6 +52,26 @@ it('stores an explicit restock date when provided', function () {
     expect($movement->occurred_at->toDateTimeString())->toBe('2026-12-20 09:30:00');
 });
 
+it('rejects a future restock time without changing records', function () {
+    $this->freezeTime();
+
+    $medication = Medication::factory()->create(['current_stock' => 10]);
+
+    $errors = validationErrors(fn () => app(RestockMedication::class)->handle($medication, [
+        'quantity' => 5,
+        'occurred_at' => now()->addMinute()->toIso8601String(),
+    ]));
+
+    expect($errors)->toHaveKey('occurred_at')
+        ->and($errors['occurred_at'][0])->toBe('El campo fecha no puede estar en el futuro.');
+
+    $this->assertDatabaseHas('medications', [
+        'id' => $medication->id,
+        'current_stock' => 10,
+    ]);
+    $this->assertDatabaseCount('medication_stock_movements', 0);
+});
+
 it('rejects invalid restocks without changing stock', function (array $data, string $key) {
     $medication = Medication::factory()->create(['current_stock' => 10]);
 

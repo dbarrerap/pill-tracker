@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'before_or_equal' => 'The :attribute field cannot be in the future.',
     'date' => 'The :attribute field must be a valid date.',
     'enum' => 'The selected :attribute is invalid.',
     'integer' => 'The :attribute field must be an integer.',

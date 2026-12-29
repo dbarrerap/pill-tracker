@@ -129,7 +129,7 @@ return [
         'adjust_help' => 'Sets stock to your physical count.',
         'adjust_new_stock' => 'Counted stock',
         'occurred_at' => 'Date and time',
-        'occurred_at_help' => 'Leave empty to use the current date and time.',
+        'occurred_at_help' => 'Leave empty to use the current date and time. It cannot be in the future.',
         'intake_submit' => 'Record intake',
         'restock_submit' => 'Restock',
         'adjust_submit' => 'Adjust stock',

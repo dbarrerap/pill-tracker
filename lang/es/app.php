@@ -129,7 +129,7 @@ return [
         'adjust_help' => 'Fija el stock al conteo real de tus unidades.',
         'adjust_new_stock' => 'Stock real contado',
         'occurred_at' => 'Fecha y hora',
-        'occurred_at_help' => 'Si lo dejas vacío se usa la fecha y hora actual.',
+        'occurred_at_help' => 'Si lo dejas vacío se usa la fecha y hora actual. No puede estar en el futuro.',
         'intake_submit' => 'Registrar toma',
         'restock_submit' => 'Reponer stock',
         'adjust_submit' => 'Ajustar stock',

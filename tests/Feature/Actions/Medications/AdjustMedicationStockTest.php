@@ -44,6 +44,26 @@ it('records no movement when the counted stock matches the current stock', funct
     $this->assertDatabaseCount('medication_stock_movements', 0);
 });
 
+it('rejects a future adjustment time without changing records', function () {
+    $this->freezeTime();
+
+    $medication = Medication::factory()->create(['current_stock' => 10]);
+
+    $errors = validationErrors(fn () => app(AdjustMedicationStock::class)->handle($medication, [
+        'new_stock' => 6,
+        'occurred_at' => now()->addMinute()->toIso8601String(),
+    ]));
+
+    expect($errors)->toHaveKey('occurred_at')
+        ->and($errors['occurred_at'][0])->toBe('El campo fecha no puede estar en el futuro.');
+
+    $this->assertDatabaseHas('medications', [
+        'id' => $medication->id,
+        'current_stock' => 10,
+    ]);
+    $this->assertDatabaseCount('medication_stock_movements', 0);
+});
+
 it('rejects a negative stock count without changing records', function () {
     $medication = Medication::factory()->create(['current_stock' => 10]);
 
