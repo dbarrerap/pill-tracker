@@ -114,6 +114,7 @@ return [
         'intake_heading' => 'Record intake',
         'intake_help' => 'Subtracts units from stock.',
         'intake_quantity' => 'Units taken',
+        'intake_quantity_help' => 'Pre-filled from the medication dose per intake. You can change it for this intake.',
         'restock_heading' => 'Restock',
         'restock_help' => 'Adds new units to inventory.',
         'restock_quantity' => 'Units to add',

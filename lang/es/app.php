@@ -114,6 +114,7 @@ return [
         'intake_heading' => 'Registrar toma',
         'intake_help' => 'Descuenta unidades del stock.',
         'intake_quantity' => 'Cantidad tomada',
+        'intake_quantity_help' => 'Se precarga con la dosis por toma del medicamento. Puedes cambiarla para esta toma.',
         'restock_heading' => 'Reponer stock',
         'restock_help' => 'Suma unidades nuevas al inventario.',
         'restock_quantity' => 'Cantidad a reponer',

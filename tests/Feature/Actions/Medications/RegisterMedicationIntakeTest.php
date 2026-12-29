@@ -6,6 +6,7 @@ use App\Models\Medication;
 
 it('subtracts stock and records a negative intake movement', function () {
     $medication = Medication::factory()->create([
+        'default_intake_quantity' => 2,
         'minimum_stock' => 5,
         'current_stock' => 10,
     ]);
@@ -16,10 +17,12 @@ it('subtracts stock and records a negative intake movement', function () {
         'notes' => 'Después del desayuno',
     ]);
 
-    expect($updated->current_stock)->toBe(7);
+    expect($updated->current_stock)->toBe(7)
+        ->and($updated->default_intake_quantity)->toBe(2);
 
     $this->assertDatabaseHas('medications', [
         'id' => $medication->id,
+        'default_intake_quantity' => 2,
         'current_stock' => 7,
     ]);
 

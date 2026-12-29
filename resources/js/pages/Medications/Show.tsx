@@ -43,7 +43,15 @@ function movementLabelKey(type: string): string {
     }
 }
 
-function QuantityStockForm({ medicationId, mode }: { medicationId: number; mode: 'intake' | 'restock' }) {
+function QuantityStockForm({
+    medicationId,
+    mode,
+    defaultQuantity = 1,
+}: {
+    medicationId: number;
+    mode: 'intake' | 'restock';
+    defaultQuantity?: number;
+}) {
     const { t } = useTranslation();
     const copy =
         mode === 'intake'
@@ -60,7 +68,7 @@ function QuantityStockForm({ medicationId, mode }: { medicationId: number; mode:
                   submit: 'medications.restock_submit',
               };
 
-    const form = useForm({ quantity: '1', occurred_at: '', notes: '' });
+    const form = useForm({ quantity: String(defaultQuantity), occurred_at: '', notes: '' });
 
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -83,7 +91,12 @@ function QuantityStockForm({ medicationId, mode }: { medicationId: number; mode:
                 <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{t(copy.help)}</p>
             </div>
 
-            <FormField id={`${mode}-quantity`} label={t(copy.quantityLabel)} error={form.errors.quantity}>
+            <FormField
+                id={`${mode}-quantity`}
+                label={t(copy.quantityLabel)}
+                help={mode === 'intake' ? t('medications.intake_quantity_help') : undefined}
+                error={form.errors.quantity}
+            >
                 <input
                     id={`${mode}-quantity`}
                     type="number"
@@ -315,7 +328,13 @@ export default function MedicationShow({ medication, movements }: MedicationShow
                     </div>
 
                     <div className="mt-5">
-                        {activeTab === 'intake' ? <QuantityStockForm medicationId={medication.id} mode="intake" /> : null}
+                        {activeTab === 'intake' ? (
+                            <QuantityStockForm
+                                medicationId={medication.id}
+                                mode="intake"
+                                defaultQuantity={medication.default_intake_quantity}
+                            />
+                        ) : null}
                         {activeTab === 'restock' ? <QuantityStockForm medicationId={medication.id} mode="restock" /> : null}
                         {activeTab === 'adjust' ? (
                             <AdjustStockForm medicationId={medication.id} currentStock={medication.current_stock} />
