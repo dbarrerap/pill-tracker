@@ -2,15 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { CalendarIcon, HeartPulseIcon, HomeIcon, PillIcon } from './Icons';
 import { useTranslation } from '../lib/i18n';
 
-const desktopItems = [
-    { href: '/', key: 'home' },
-    { href: '/medications', key: 'medications' },
-    { href: '/weight', key: 'weight' },
-    { href: '/heart-rate', key: 'heart_rate' },
-    { href: '/appointments', key: 'appointments' },
-] as const;
-
-const mobileItems = [
+const navItems = [
     { href: '/', key: 'home', sections: ['/'], Icon: HomeIcon },
     { href: '/medications', key: 'medications', sections: ['/medications'], Icon: PillIcon },
     { href: '/vitals', key: 'vitals', sections: ['/vitals', '/weight', '/heart-rate'], Icon: HeartPulseIcon },
@@ -30,8 +22,8 @@ export function MainNav() {
         <>
             <nav aria-label={t('nav.aria_label')} className="mt-5 hidden sm:block">
                 <div className="flex gap-1 overflow-x-auto rounded-2xl border border-slate-200 bg-slate-100/70 p-1 dark:border-slate-800 dark:bg-slate-900/70">
-                    {desktopItems.map((item) => {
-                        const isActive = matchesSection(path, item.href);
+                    {navItems.map((item) => {
+                        const isActive = item.sections.some((section) => matchesSection(path, section));
 
                         return (
                             <Link
@@ -56,7 +48,7 @@ export function MainNav() {
                 className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur sm:hidden dark:border-slate-800 dark:bg-slate-900/95"
             >
                 <div className="mx-auto grid max-w-4xl grid-cols-4 gap-1 px-2 py-1.5">
-                    {mobileItems.map((item) => {
+                    {navItems.map((item) => {
                         const isActive = item.sections.some((section) => matchesSection(path, section));
                         const Icon = item.Icon;
 
