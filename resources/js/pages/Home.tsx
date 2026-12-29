@@ -44,19 +44,6 @@ export default function Home({
             <Head title={t('home.tagline')} />
 
             <div className="space-y-8">
-                <section className="flex flex-col items-center gap-4 text-center">
-                    <p className="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold tracking-wider text-brand-700 uppercase ring-1 ring-brand-600/15 ring-inset dark:bg-brand-500/10 dark:text-brand-300 dark:ring-brand-400/20">
-                        {t('home.eyebrow')}
-                    </p>
-                    <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-                        {t('home.title')}
-                    </h1>
-                    <p className="text-xl font-medium text-brand-700 dark:text-brand-300">{t('home.tagline')}</p>
-                    <p className="max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                        {t('home.intro')}
-                    </p>
-                </section>
-
                 <section aria-labelledby="quick-intake-heading" className={cardClass}>
                     <div className="flex items-start gap-3">
                         <span aria-hidden="true" className={iconWrapClass}>
@@ -345,52 +332,6 @@ export default function Home({
                             {t('dashboard.add_appointment')}
                         </Link>
                     </article>
-                </section>
-
-                <section className="grid gap-3 sm:grid-cols-3">
-                    <Link href="/medications" className={`${cardClass} block transition hover:border-brand-300 dark:hover:border-brand-700`}>
-                        <span aria-hidden="true" className={iconWrapClass}>
-                            <PillIcon className="h-5 w-5" />
-                        </span>
-                        <h2 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
-                            {t('home.modules.medications.title')}
-                        </h2>
-                        <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                            {t('home.modules.medications.description')}
-                        </p>
-                    </Link>
-
-                    <article className={cardClass}>
-                        <span aria-hidden="true" className={iconWrapClass}>
-                            <HeartPulseIcon className="h-5 w-5" />
-                        </span>
-                        <h2 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
-                            {t('home.modules.vitals.title')}
-                        </h2>
-                        <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                            {t('home.modules.vitals.description')}
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-                            <Link href="/weight" className={actionLinkClass}>
-                                {t('nav.weight')}
-                            </Link>
-                            <Link href="/heart-rate" className={actionLinkClass}>
-                                {t('nav.heart_rate')}
-                            </Link>
-                        </div>
-                    </article>
-
-                    <Link href="/appointments" className={`${cardClass} block transition hover:border-brand-300 dark:hover:border-brand-700`}>
-                        <span aria-hidden="true" className={iconWrapClass}>
-                            <CalendarIcon className="h-5 w-5" />
-                        </span>
-                        <h2 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
-                            {t('home.modules.appointments.title')}
-                        </h2>
-                        <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                            {t('home.modules.appointments.description')}
-                        </p>
-                    </Link>
                 </section>
             </div>
         </AppLayout>
