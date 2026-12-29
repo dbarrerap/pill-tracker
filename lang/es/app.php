@@ -180,6 +180,11 @@ return [
         'recorded_at' => 'Medido el',
         'delete_confirm' => '¿Eliminar esta medición de ritmo cardiaco?',
     ],
+    'vitals' => [
+        'title' => 'Signos vitales',
+        'subtitle' => 'Consulta tu último peso y ritmo cardiaco.',
+        'view_history' => 'Ver historial',
+    ],
     'appointments' => [
         'title' => 'Citas médicas',
         'subtitle' => 'Agenda tus citas y guarda los datos del médico tratante.',

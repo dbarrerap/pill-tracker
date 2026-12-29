@@ -180,6 +180,11 @@ return [
         'recorded_at' => 'Measured on',
         'delete_confirm' => 'Delete this heart rate measurement?',
     ],
+    'vitals' => [
+        'title' => 'Vital signs',
+        'subtitle' => 'Check your latest weight and heart rate.',
+        'view_history' => 'View history',
+    ],
     'appointments' => [
         'title' => 'Medical appointments',
         'subtitle' => 'Schedule appointments and keep your attending doctor\'s details.',

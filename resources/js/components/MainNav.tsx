@@ -13,7 +13,7 @@ const desktopItems = [
 const mobileItems = [
     { href: '/', key: 'home', sections: ['/'], Icon: HomeIcon },
     { href: '/medications', key: 'medications', sections: ['/medications'], Icon: PillIcon },
-    { href: '/weight', key: 'vitals', sections: ['/weight', '/heart-rate'], Icon: HeartPulseIcon },
+    { href: '/vitals', key: 'vitals', sections: ['/vitals', '/weight', '/heart-rate'], Icon: HeartPulseIcon },
     { href: '/appointments', key: 'appointments', sections: ['/appointments'], Icon: CalendarIcon },
 ] as const;
 
