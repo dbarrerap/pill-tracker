@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\MedicationPresentation;
 use Database\Factories\MedicationFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -24,6 +25,7 @@ class Medication extends Model
         'dosage',
         'minimum_stock',
         'current_stock',
+        'presentation',
         'notes',
     ];
 
@@ -37,6 +39,7 @@ class Medication extends Model
         return [
             'minimum_stock' => 'integer',
             'current_stock' => 'integer',
+            'presentation' => MedicationPresentation::class,
         ];
     }
 

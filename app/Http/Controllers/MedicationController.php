@@ -45,6 +45,7 @@ class MedicationController extends Controller
         $medication = $createMedication->handle($request->only([
             'name',
             'dosage',
+            'presentation',
             'minimum_stock',
             'initial_stock',
             'notes',
@@ -97,6 +98,7 @@ class MedicationController extends Controller
         $updateMedication->handle($medication, $request->only([
             'name',
             'dosage',
+            'presentation',
             'minimum_stock',
             'notes',
         ]));
@@ -127,6 +129,7 @@ class MedicationController extends Controller
             'id' => $medication->id,
             'name' => $medication->name,
             'dosage' => $medication->dosage,
+            'presentation' => $medication->presentation->value,
             'minimum_stock' => $medication->minimum_stock,
             'current_stock' => $medication->current_stock,
             'notes' => $medication->notes,

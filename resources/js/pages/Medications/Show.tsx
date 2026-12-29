@@ -2,6 +2,7 @@ import { Head, Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { FormField } from '../../components/FormField';
+import { PresentationIcon, presentationLabelKey } from '../../components/MedicationPresentation';
 import { PageHeader } from '../../components/PageHeader';
 import { AppLayout } from '../../layouts/AppLayout';
 import { formatDateTime, localInputToIso, nullableNumber, signedDelta } from '../../lib/format';
@@ -244,19 +245,30 @@ export default function MedicationShow({ medication, movements }: MedicationShow
 
             <section className={`${cardClass} mt-6`}>
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                            {t('medications.current_stock')}
-                        </p>
-                        <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
-                            {medication.current_stock}{' '}
-                            <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
-                                {t('medications.units')}
-                            </span>
-                        </p>
-                        <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">
-                            {t('medications.minimum_short', { count: medication.minimum_stock })}
-                        </p>
+                    <div className="flex items-start gap-3">
+                        <span
+                            aria-hidden="true"
+                            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+                        >
+                            <PresentationIcon presentation={medication.presentation} className="h-7 w-7" />
+                        </span>
+                        <div>
+                            <p className="text-sm font-semibold text-brand-700 dark:text-brand-300">
+                                {t(presentationLabelKey(medication.presentation))}
+                            </p>
+                            <p className="mt-0.5 text-sm font-medium text-slate-500 dark:text-slate-400">
+                                {t('medications.current_stock')}
+                            </p>
+                            <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
+                                {medication.current_stock}{' '}
+                                <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
+                                    {t('medications.units')}
+                                </span>
+                            </p>
+                            <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">
+                                {t('medications.minimum_short', { count: medication.minimum_stock })}
+                            </p>
+                        </div>
                     </div>
                     <span className={badge.className}>{badge.label}</span>
                 </div>

@@ -2,6 +2,7 @@
 
 return [
     'date' => 'The :attribute field must be a valid date.',
+    'enum' => 'The selected :attribute is invalid.',
     'integer' => 'The :attribute field must be an integer.',
     'max' => [
         'numeric' => 'The :attribute field must not be greater than :max.',
@@ -26,6 +27,7 @@ return [
         'new_stock' => 'new stock',
         'notes' => 'notes',
         'occurred_at' => 'date',
+        'presentation' => 'presentation',
         'quantity' => 'quantity',
         'scheduled_at' => 'appointment date',
         'specialty' => 'specialty',

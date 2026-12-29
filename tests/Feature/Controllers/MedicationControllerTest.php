@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\MedicationMovementType;
+use App\Enums\MedicationPresentation;
 use App\Models\Medication;
 use App\Models\MedicationStockMovement;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -16,6 +17,7 @@ it('renders the medication inventory ordered by name', function () {
     Medication::factory()->create([
         'name' => 'Aspirina',
         'dosage' => '100 mg',
+        'presentation' => MedicationPresentation::Caplet,
         'minimum_stock' => 3,
         'current_stock' => 10,
         'notes' => null,
@@ -28,10 +30,12 @@ it('renders the medication inventory ordered by name', function () {
             ->has('medications', 2)
             ->where('medications.0.name', 'Aspirina')
             ->where('medications.0.dosage', '100 mg')
+            ->where('medications.0.presentation', 'caplet')
             ->where('medications.0.minimum_stock', 3)
             ->where('medications.0.current_stock', 10)
             ->where('medications.0.is_low_stock', false)
             ->where('medications.1.name', 'Zinc')
+            ->where('medications.1.presentation', 'pill')
             ->where('medications.1.notes', 'Con el almuerzo')
             ->where('medications.1.is_low_stock', true)
         );
@@ -53,6 +57,7 @@ it('stores a medication with initial stock and redirects to its detail page', fu
     $response = $this->post('/medications', [
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => 'dragee',
         'minimum_stock' => 5,
         'initial_stock' => 12,
         'notes' => 'Tomar con alimentos',
@@ -67,6 +72,7 @@ it('stores a medication with initial stock and redirects to its detail page', fu
         'id' => $medication->id,
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => 'dragee',
         'minimum_stock' => 5,
         'current_stock' => 12,
         'notes' => 'Tomar con alimentos',
@@ -83,11 +89,13 @@ it('rejects invalid medication data with Spanish validation messages', function 
     $this->from('/medications/create')
         ->post('/medications', [
             'name' => '   ',
+            'presentation' => 'liquid',
             'minimum_stock' => -1,
         ])
         ->assertRedirect('/medications/create')
         ->assertSessionHasErrors([
             'name' => 'El campo nombre es obligatorio.',
+            'presentation' => 'El campo presentación seleccionado no es válido.',
             'minimum_stock' => 'El campo stock mínimo debe ser al menos 0.',
         ]);
 
@@ -104,14 +112,19 @@ it('uses the session locale for validation and flash messages', function () {
 
     $response = $this->withSession(['locale' => 'en'])->post('/medications', ['name' => 'Ibuprofen']);
 
-    $response->assertRedirect(route('medications.show', Medication::query()->sole()))
+    $medication = Medication::query()->sole();
+
+    $response->assertRedirect(route('medications.show', $medication))
         ->assertSessionHas('success', 'Medication added.');
+
+    expect($medication->presentation)->toBe(MedicationPresentation::Pill);
 });
 
 it('shows a medication with its stock movements newest first', function () {
     $medication = Medication::factory()->create([
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => MedicationPresentation::Softgel,
         'minimum_stock' => 5,
         'current_stock' => 7,
         'notes' => 'Tomar con alimentos',
@@ -136,6 +149,7 @@ it('shows a medication with its stock movements newest first', function () {
             ->component('Medications/Show')
             ->where('medication.id', $medication->id)
             ->where('medication.name', 'Ibuprofeno')
+            ->where('medication.presentation', 'softgel')
             ->where('medication.current_stock', 7)
             ->where('medication.minimum_stock', 5)
             ->where('medication.is_low_stock', false)
@@ -155,6 +169,7 @@ it('renders the edit medication form with the medication data', function () {
     $medication = Medication::factory()->create([
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => MedicationPresentation::Capsule,
         'minimum_stock' => 5,
         'current_stock' => 20,
         'notes' => 'Tomar con alimentos',
@@ -166,6 +181,7 @@ it('renders the edit medication form with the medication data', function () {
             ->component('Medications/Form')
             ->where('medication.id', $medication->id)
             ->where('medication.name', 'Ibuprofeno')
+            ->where('medication.presentation', 'capsule')
             ->where('medication.minimum_stock', 5)
             ->where('medication.current_stock', 20)
         );
@@ -175,6 +191,7 @@ it('updates medication details without changing its stock', function () {
     $medication = Medication::factory()->create([
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => MedicationPresentation::Pill,
         'minimum_stock' => 5,
         'current_stock' => 20,
         'notes' => null,
@@ -183,6 +200,7 @@ it('updates medication details without changing its stock', function () {
     $this->put(route('medications.update', $medication), [
         'name' => 'Ibuprofeno forte',
         'dosage' => '600 mg',
+        'presentation' => 'chewable',
         'minimum_stock' => 8,
         'notes' => 'Solo con receta',
     ])
@@ -193,6 +211,7 @@ it('updates medication details without changing its stock', function () {
         'id' => $medication->id,
         'name' => 'Ibuprofeno forte',
         'dosage' => '600 mg',
+        'presentation' => 'chewable',
         'minimum_stock' => 8,
         'current_stock' => 20,
         'notes' => 'Solo con receta',

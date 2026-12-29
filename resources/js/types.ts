@@ -36,10 +36,13 @@ export interface SharedProps {
     flash?: FlashProps;
 }
 
+export type MedicationPresentation = 'pill' | 'capsule' | 'caplet' | 'dragee' | 'softgel' | 'chewable';
+
 export interface Medication {
     id: number;
     name: string;
     dosage: string | null;
+    presentation: MedicationPresentation;
     minimum_stock: number;
     current_stock: number;
     notes: string | null;

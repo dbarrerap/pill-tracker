@@ -2,6 +2,7 @@
 
 return [
     'date' => 'El campo :attribute debe ser una fecha válida.',
+    'enum' => 'El campo :attribute seleccionado no es válido.',
     'integer' => 'El campo :attribute debe ser un número entero.',
     'max' => [
         'numeric' => 'El campo :attribute no debe ser mayor que :max.',
@@ -26,6 +27,7 @@ return [
         'new_stock' => 'stock nuevo',
         'notes' => 'notas',
         'occurred_at' => 'fecha',
+        'presentation' => 'presentación',
         'quantity' => 'cantidad',
         'scheduled_at' => 'fecha de la cita',
         'specialty' => 'especialidad',

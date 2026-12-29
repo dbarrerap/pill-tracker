@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { AlertTriangleIcon, CalendarIcon, HeartPulseIcon, PillIcon, ScaleIcon } from '../components/Icons';
+import { PresentationIcon } from '../components/MedicationPresentation';
 import { AppLayout } from '../layouts/AppLayout';
 import { formatDateTime, formatWeight } from '../lib/format';
 import { useTranslation } from '../lib/i18n';
@@ -64,23 +65,34 @@ export default function Home({ lowStockMedications, stats, latestWeight, latestH
                         <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
                             {lowStockMedications.map((medication) => (
                                 <li key={medication.id} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
-                                    <div className="min-w-0">
-                                        <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-                                            {medication.name}
-                                            {medication.dosage ? (
-                                                <span className="font-normal text-slate-500 dark:text-slate-400">
-                                                    {' '}
-                                                    · {medication.dosage}
-                                                </span>
-                                            ) : null}
-                                        </p>
-                                        <p className="text-xs text-slate-600 dark:text-slate-400">
-                                            {t('dashboard.low_stock_item', {
-                                                current: medication.current_stock,
-                                                minimum: medication.minimum_stock,
-                                            })}{' '}
-                                            {t('medications.units')}
-                                        </p>
+                                    <div className="flex min-w-0 items-center gap-3">
+                                        <span
+                                            aria-hidden="true"
+                                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+                                        >
+                                            <PresentationIcon
+                                                presentation={medication.presentation}
+                                                className="h-5 w-5"
+                                            />
+                                        </span>
+                                        <div className="min-w-0">
+                                            <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                                                {medication.name}
+                                                {medication.dosage ? (
+                                                    <span className="font-normal text-slate-500 dark:text-slate-400">
+                                                        {' '}
+                                                        · {medication.dosage}
+                                                    </span>
+                                                ) : null}
+                                            </p>
+                                            <p className="text-xs text-slate-600 dark:text-slate-400">
+                                                {t('dashboard.low_stock_item', {
+                                                    current: medication.current_stock,
+                                                    minimum: medication.minimum_stock,
+                                                })}{' '}
+                                                {t('medications.units')}
+                                            </p>
+                                        </div>
                                     </div>
                                     <Link href={`/medications/${medication.id}`} className={`shrink-0 ${actionLinkClass}`}>
                                         {t('dashboard.view')}

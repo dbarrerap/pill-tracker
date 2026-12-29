@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\MedicationPresentation;
 use App\Models\Medication;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -22,6 +23,7 @@ class MedicationFactory extends Factory
             'dosage' => fake()->randomElement(['20 mg', '200 mg', '400 mg', '500 mg']),
             'minimum_stock' => 5,
             'current_stock' => 20,
+            'presentation' => MedicationPresentation::Pill,
             'notes' => null,
         ];
     }

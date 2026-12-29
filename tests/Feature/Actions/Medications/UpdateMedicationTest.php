@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\Medications\UpdateMedication;
+use App\Enums\MedicationPresentation;
 use App\Models\Medication;
 
 it('updates details and the minimum stock without changing current stock', function () {
@@ -15,12 +16,14 @@ it('updates details and the minimum stock without changing current stock', funct
     $updated = app(UpdateMedication::class)->handle($medication, [
         'name' => 'Ibuprofeno forte',
         'dosage' => '600 mg',
+        'presentation' => 'chewable',
         'minimum_stock' => 8,
         'notes' => 'Solo con receta.',
     ]);
 
     expect($updated->name)->toBe('Ibuprofeno forte')
         ->and($updated->dosage)->toBe('600 mg')
+        ->and($updated->presentation)->toBe(MedicationPresentation::Chewable)
         ->and($updated->minimum_stock)->toBe(8)
         ->and($updated->current_stock)->toBe(20)
         ->and($updated->notes)->toBe('Solo con receta.');
@@ -29,6 +32,7 @@ it('updates details and the minimum stock without changing current stock', funct
         'id' => $medication->id,
         'name' => 'Ibuprofeno forte',
         'dosage' => '600 mg',
+        'presentation' => 'chewable',
         'minimum_stock' => 8,
         'current_stock' => 20,
         'notes' => 'Solo con receta.',
@@ -39,6 +43,7 @@ it('changes only the provided fields', function () {
     $medication = Medication::factory()->create([
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => MedicationPresentation::Capsule,
         'minimum_stock' => 5,
         'current_stock' => 20,
         'notes' => 'Tomar con alimentos.',
@@ -48,6 +53,7 @@ it('changes only the provided fields', function () {
 
     expect($updated->name)->toBe('Ibuprofeno')
         ->and($updated->dosage)->toBe('400 mg')
+        ->and($updated->presentation)->toBe(MedicationPresentation::Capsule)
         ->and($updated->minimum_stock)->toBe(10)
         ->and($updated->current_stock)->toBe(20)
         ->and($updated->notes)->toBe('Tomar con alimentos.');
@@ -57,6 +63,7 @@ it('rejects invalid updates without changing the medication', function (array $d
     $medication = Medication::factory()->create([
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => MedicationPresentation::Capsule,
         'minimum_stock' => 5,
         'current_stock' => 20,
     ]);
@@ -69,10 +76,12 @@ it('rejects invalid updates without changing the medication', function (array $d
         'id' => $medication->id,
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => 'capsule',
         'minimum_stock' => 5,
         'current_stock' => 20,
     ]);
 })->with([
     'blank name' => [['name' => ''], 'name'],
     'negative minimum stock' => [['minimum_stock' => -1], 'minimum_stock'],
+    'unsupported presentation' => [['presentation' => 'syrup'], 'presentation'],
 ]);

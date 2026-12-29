@@ -21,6 +21,60 @@ export function PillIcon(props: IconProps) {
     );
 }
 
+export function TabletIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <circle cx="12" cy="12" r="8" />
+            <path d="M4 12h16" />
+        </svg>
+    );
+}
+
+export function CapsuleIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <rect x="2.5" y="7.5" width="19" height="9" rx="4.5" />
+            <path d="M12 7.5v9" />
+        </svg>
+    );
+}
+
+export function CapletIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <rect x="6" y="2.5" width="12" height="19" rx="6" />
+            <path d="M6 12h12" />
+        </svg>
+    );
+}
+
+export function DrageeIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <circle cx="12" cy="12" r="8" />
+            <circle cx="12" cy="12" r="4.5" />
+        </svg>
+    );
+}
+
+export function SoftgelIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <ellipse cx="12" cy="12" rx="6" ry="9" />
+            <path d="M9.5 8.5a4 4 0 0 1 3-2.5" />
+        </svg>
+    );
+}
+
+export function ChewableIcon(props: IconProps) {
+    return (
+        <svg {...baseProps} {...props}>
+            <circle cx="12" cy="12" r="8" />
+            <path d="M9 9h.01M15 9h.01M10 15h.01M14 15h.01" />
+        </svg>
+    );
+}
+
 export function HeartPulseIcon(props: IconProps) {
     return (
         <svg {...baseProps} {...props}>

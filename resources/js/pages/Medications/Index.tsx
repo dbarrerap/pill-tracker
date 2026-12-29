@@ -1,6 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { AlertTriangleIcon, PillIcon, PlusIcon } from '../../components/Icons';
 import { EmptyState } from '../../components/EmptyState';
+import { PresentationIcon, presentationLabelKey } from '../../components/MedicationPresentation';
 import { PageHeader } from '../../components/PageHeader';
 import { AppLayout } from '../../layouts/AppLayout';
 import { useTranslation } from '../../lib/i18n';
@@ -77,31 +78,41 @@ export default function MedicationsIndex({ medications }: MedicationsIndexProps)
                             return (
                                 <li key={medication.id} className={cardClass}>
                                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                                        <div className="min-w-0 space-y-2">
-                                            <div className="flex flex-wrap items-center gap-2">
-                                                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                                                    {medication.name}
-                                                </h2>
-                                                <span className={badge.className}>{badge.label}</span>
-                                            </div>
-                                            {medication.dosage ? (
+                                        <div className="flex min-w-0 items-start gap-3">
+                                            <span
+                                                aria-hidden="true"
+                                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+                                            >
+                                                <PresentationIcon
+                                                    presentation={medication.presentation}
+                                                    className="h-6 w-6"
+                                                />
+                                            </span>
+                                            <div className="min-w-0 space-y-2">
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                                                        {medication.name}
+                                                    </h2>
+                                                    <span className={badge.className}>{badge.label}</span>
+                                                </div>
                                                 <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
-                                                    {medication.dosage}
+                                                    {medication.dosage ? `${medication.dosage} · ` : ''}
+                                                    {t(presentationLabelKey(medication.presentation))}
                                                 </p>
-                                            ) : null}
-                                            {medication.notes ? (
-                                                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                                                    {medication.notes}
+                                                {medication.notes ? (
+                                                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                                        {medication.notes}
+                                                    </p>
+                                                ) : null}
+                                                <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                                                    <span className="font-bold text-slate-900 dark:text-white">
+                                                        {medication.current_stock}
+                                                    </span>{' '}
+                                                    {t('medications.units')}
+                                                    <span className="mx-1.5 text-slate-400">·</span>
+                                                    {t('medications.minimum_short', { count: medication.minimum_stock })}
                                                 </p>
-                                            ) : null}
-                                            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                                <span className="font-bold text-slate-900 dark:text-white">
-                                                    {medication.current_stock}
-                                                </span>{' '}
-                                                {t('medications.units')}
-                                                <span className="mx-1.5 text-slate-400">·</span>
-                                                {t('medications.minimum_short', { count: medication.minimum_stock })}
-                                            </p>
+                                            </div>
                                         </div>
 
                                         <div className="flex flex-wrap gap-2">

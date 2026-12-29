@@ -2,6 +2,7 @@
 
 use App\Actions\Medications\CreateMedication;
 use App\Enums\MedicationMovementType;
+use App\Enums\MedicationPresentation;
 
 it('creates a medication with initial stock and records the initial movement', function () {
     $this->freezeTime();
@@ -10,6 +11,7 @@ it('creates a medication with initial stock and records the initial movement', f
     $medication = app(CreateMedication::class)->handle([
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => 'capsule',
         'minimum_stock' => 5,
         'initial_stock' => 12,
         'notes' => 'Tomar con alimentos.',
@@ -18,6 +20,7 @@ it('creates a medication with initial stock and records the initial movement', f
     expect($medication->exists)->toBeTrue()
         ->and($medication->name)->toBe('Ibuprofeno')
         ->and($medication->dosage)->toBe('400 mg')
+        ->and($medication->presentation)->toBe(MedicationPresentation::Capsule)
         ->and($medication->minimum_stock)->toBe(5)
         ->and($medication->current_stock)->toBe(12)
         ->and($medication->notes)->toBe('Tomar con alimentos.');
@@ -26,6 +29,7 @@ it('creates a medication with initial stock and records the initial movement', f
         'id' => $medication->id,
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => 'capsule',
         'minimum_stock' => 5,
         'current_stock' => 12,
         'notes' => 'Tomar con alimentos.',
@@ -53,6 +57,7 @@ it('creates a medication without stock or movements when initial stock is zero',
     expect($medication->minimum_stock)->toBe(0)
         ->and($medication->current_stock)->toBe(0)
         ->and($medication->dosage)->toBeNull()
+        ->and($medication->presentation)->toBe(MedicationPresentation::Pill)
         ->and($medication->notes)->toBeNull();
 
     $this->assertDatabaseCount('medications', 1);
@@ -70,4 +75,5 @@ it('rejects invalid medication data without creating records', function (array $
     'blank name' => [['name' => '   '], 'name'],
     'negative minimum stock' => [['name' => 'Ibuprofeno', 'minimum_stock' => -1], 'minimum_stock'],
     'negative initial stock' => [['name' => 'Ibuprofeno', 'initial_stock' => -1], 'initial_stock'],
+    'unsupported presentation' => [['name' => 'Ibuprofeno', 'presentation' => 'liquid'], 'presentation'],
 ]);

@@ -1,10 +1,15 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 import { FormField } from '../../components/FormField';
+import {
+    medicationPresentations,
+    PresentationIcon,
+    presentationLabelKey,
+} from '../../components/MedicationPresentation';
 import { PageHeader } from '../../components/PageHeader';
 import { AppLayout } from '../../layouts/AppLayout';
 import { useTranslation } from '../../lib/i18n';
-import { btnPrimary, btnSecondary, cardClass, inputClass } from '../../lib/styles';
+import { btnPrimary, btnSecondary, cardClass, errorClass, helpClass, inputClass, labelClass } from '../../lib/styles';
 import type { Medication } from '../../types';
 
 interface MedicationFormProps {
@@ -19,6 +24,7 @@ export default function MedicationForm({ medication }: MedicationFormProps) {
     const form = useForm({
         name: medication?.name ?? '',
         dosage: medication?.dosage ?? '',
+        presentation: medication?.presentation ?? 'pill',
         minimum_stock: medication ? String(medication.minimum_stock) : '0',
         initial_stock: '0',
         notes: medication?.notes ?? '',
@@ -30,6 +36,7 @@ export default function MedicationForm({ medication }: MedicationFormProps) {
         form.transform((data) => ({
             name: data.name,
             dosage: data.dosage.trim() === '' ? null : data.dosage,
+            presentation: data.presentation,
             minimum_stock: data.minimum_stock.trim() === '' ? 0 : Number(data.minimum_stock),
             ...(isEditing ? {} : { initial_stock: data.initial_stock.trim() === '' ? 0 : Number(data.initial_stock) }),
             notes: data.notes.trim() === '' ? null : data.notes,
@@ -78,6 +85,53 @@ export default function MedicationForm({ medication }: MedicationFormProps) {
                         className={inputClass}
                     />
                 </FormField>
+
+                <fieldset
+                    aria-describedby={
+                        form.errors.presentation
+                            ? 'medication-presentation-error'
+                            : 'medication-presentation-help'
+                    }
+                >
+                    <legend className={labelClass}>{t('medications.presentation')}</legend>
+                    <p id="medication-presentation-help" className={`mt-1 ${helpClass}`}>
+                        {t('medications.presentation_help')}
+                    </p>
+                    <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                        {medicationPresentations.map((presentation) => {
+                            const isSelected = form.data.presentation === presentation;
+                            const label = t(presentationLabelKey(presentation));
+
+                            return (
+                                <label key={presentation} className="block cursor-pointer">
+                                    <input
+                                        type="radio"
+                                        name="presentation"
+                                        value={presentation}
+                                        checked={isSelected}
+                                        onChange={() => form.setData('presentation', presentation)}
+                                        className="peer sr-only"
+                                    />
+                                    <span
+                                        className={`flex items-center gap-2 rounded-xl border px-3 py-3 text-sm font-semibold transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 ${
+                                            isSelected
+                                                ? 'border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-400 dark:bg-brand-500/15 dark:text-brand-200'
+                                                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800'
+                                        }`}
+                                    >
+                                        <PresentationIcon presentation={presentation} className="h-5 w-5 shrink-0" />
+                                        <span>{label}</span>
+                                    </span>
+                                </label>
+                            );
+                        })}
+                    </div>
+                    {form.errors.presentation ? (
+                        <p id="medication-presentation-error" role="alert" className={`mt-1.5 ${errorClass}`}>
+                            {form.errors.presentation}
+                        </p>
+                    ) : null}
+                </fieldset>
 
                 <div className="grid gap-5 sm:grid-cols-2">
                     <FormField

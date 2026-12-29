@@ -42,6 +42,7 @@ class HomeController extends Controller
                     'id' => $medication->id,
                     'name' => $medication->name,
                     'dosage' => $medication->dosage,
+                    'presentation' => $medication->presentation->value,
                     'minimum_stock' => $medication->minimum_stock,
                     'current_stock' => $medication->current_stock,
                     'notes' => $medication->notes,

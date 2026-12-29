@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\MedicationPresentation;
 use App\Models\Appointment;
 use App\Models\HeartRateEntry;
 use App\Models\Medication;
@@ -39,6 +40,7 @@ it('summarizes low stock medications, latest vitals and the next appointment', f
     Medication::factory()->create([
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
+        'presentation' => MedicationPresentation::Capsule,
         'minimum_stock' => 5,
         'current_stock' => 5,
     ]);
@@ -93,11 +95,13 @@ it('summarizes low stock medications, latest vitals and the next appointment', f
             ->has('lowStockMedications', 2)
             ->where('lowStockMedications.0.name', 'Ibuprofeno')
             ->where('lowStockMedications.0.dosage', '400 mg')
+            ->where('lowStockMedications.0.presentation', 'capsule')
             ->where('lowStockMedications.0.minimum_stock', 5)
             ->where('lowStockMedications.0.current_stock', 5)
             ->where('lowStockMedications.0.is_low_stock', true)
             ->where('lowStockMedications.1.name', 'Zinc')
             ->where('lowStockMedications.1.dosage', null)
+            ->where('lowStockMedications.1.presentation', 'pill')
             ->where('lowStockMedications.1.current_stock', 0)
             ->where('lowStockMedications.1.notes', 'Con el almuerzo')
             ->where('lowStockMedications.1.is_low_stock', true)
