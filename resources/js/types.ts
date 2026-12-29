@@ -43,6 +43,7 @@ export interface Medication {
     name: string;
     dosage: string | null;
     presentation: MedicationPresentation;
+    default_intake_quantity: number;
     minimum_stock: number;
     current_stock: number;
     notes: string | null;

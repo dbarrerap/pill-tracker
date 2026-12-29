@@ -24,6 +24,7 @@ class MedicationFactory extends Factory
             'minimum_stock' => 5,
             'current_stock' => 20,
             'presentation' => MedicationPresentation::Pill,
+            'default_intake_quantity' => 1,
             'notes' => null,
         ];
     }

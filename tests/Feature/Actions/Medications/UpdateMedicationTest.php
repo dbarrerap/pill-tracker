@@ -17,6 +17,7 @@ it('updates details and the minimum stock without changing current stock', funct
         'name' => 'Ibuprofeno forte',
         'dosage' => '600 mg',
         'presentation' => 'chewable',
+        'default_intake_quantity' => 3,
         'minimum_stock' => 8,
         'notes' => 'Solo con receta.',
     ]);
@@ -24,6 +25,7 @@ it('updates details and the minimum stock without changing current stock', funct
     expect($updated->name)->toBe('Ibuprofeno forte')
         ->and($updated->dosage)->toBe('600 mg')
         ->and($updated->presentation)->toBe(MedicationPresentation::Chewable)
+        ->and($updated->default_intake_quantity)->toBe(3)
         ->and($updated->minimum_stock)->toBe(8)
         ->and($updated->current_stock)->toBe(20)
         ->and($updated->notes)->toBe('Solo con receta.');
@@ -33,6 +35,7 @@ it('updates details and the minimum stock without changing current stock', funct
         'name' => 'Ibuprofeno forte',
         'dosage' => '600 mg',
         'presentation' => 'chewable',
+        'default_intake_quantity' => 3,
         'minimum_stock' => 8,
         'current_stock' => 20,
         'notes' => 'Solo con receta.',
@@ -44,6 +47,7 @@ it('changes only the provided fields', function () {
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
         'presentation' => MedicationPresentation::Capsule,
+        'default_intake_quantity' => 2,
         'minimum_stock' => 5,
         'current_stock' => 20,
         'notes' => 'Tomar con alimentos.',
@@ -54,6 +58,7 @@ it('changes only the provided fields', function () {
     expect($updated->name)->toBe('Ibuprofeno')
         ->and($updated->dosage)->toBe('400 mg')
         ->and($updated->presentation)->toBe(MedicationPresentation::Capsule)
+        ->and($updated->default_intake_quantity)->toBe(2)
         ->and($updated->minimum_stock)->toBe(10)
         ->and($updated->current_stock)->toBe(20)
         ->and($updated->notes)->toBe('Tomar con alimentos.');
@@ -64,6 +69,7 @@ it('rejects invalid updates without changing the medication', function (array $d
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
         'presentation' => MedicationPresentation::Capsule,
+        'default_intake_quantity' => 2,
         'minimum_stock' => 5,
         'current_stock' => 20,
     ]);
@@ -77,6 +83,7 @@ it('rejects invalid updates without changing the medication', function (array $d
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
         'presentation' => 'capsule',
+        'default_intake_quantity' => 2,
         'minimum_stock' => 5,
         'current_stock' => 20,
     ]);
@@ -84,4 +91,6 @@ it('rejects invalid updates without changing the medication', function (array $d
     'blank name' => [['name' => ''], 'name'],
     'negative minimum stock' => [['minimum_stock' => -1], 'minimum_stock'],
     'unsupported presentation' => [['presentation' => 'syrup'], 'presentation'],
+    'zero intake quantity' => [['default_intake_quantity' => 0], 'default_intake_quantity'],
+    'negative intake quantity' => [['default_intake_quantity' => -1], 'default_intake_quantity'],
 ]);

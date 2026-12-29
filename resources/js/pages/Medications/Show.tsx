@@ -268,6 +268,12 @@ export default function MedicationShow({ medication, movements }: MedicationShow
                             <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">
                                 {t('medications.minimum_short', { count: medication.minimum_stock })}
                             </p>
+                            <p className="mt-0.5 text-sm font-medium text-slate-600 dark:text-slate-400">
+                                {t('medications.default_intake_quantity')}:{' '}
+                                <span className="font-semibold text-slate-900 dark:text-white">
+                                    {medication.default_intake_quantity} {t('medications.units')}
+                                </span>
+                            </p>
                         </div>
                     </div>
                     <span className={badge.className}>{badge.label}</span>

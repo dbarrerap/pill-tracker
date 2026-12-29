@@ -46,6 +46,7 @@ class MedicationController extends Controller
             'name',
             'dosage',
             'presentation',
+            'default_intake_quantity',
             'minimum_stock',
             'initial_stock',
             'notes',
@@ -99,6 +100,7 @@ class MedicationController extends Controller
             'name',
             'dosage',
             'presentation',
+            'default_intake_quantity',
             'minimum_stock',
             'notes',
         ]));
@@ -130,6 +132,7 @@ class MedicationController extends Controller
             'name' => $medication->name,
             'dosage' => $medication->dosage,
             'presentation' => $medication->presentation->value,
+            'default_intake_quantity' => $medication->default_intake_quantity,
             'minimum_stock' => $medication->minimum_stock,
             'current_stock' => $medication->current_stock,
             'notes' => $medication->notes,

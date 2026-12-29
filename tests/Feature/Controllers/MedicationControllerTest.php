@@ -18,6 +18,7 @@ it('renders the medication inventory ordered by name', function () {
         'name' => 'Aspirina',
         'dosage' => '100 mg',
         'presentation' => MedicationPresentation::Caplet,
+        'default_intake_quantity' => 2,
         'minimum_stock' => 3,
         'current_stock' => 10,
         'notes' => null,
@@ -31,11 +32,13 @@ it('renders the medication inventory ordered by name', function () {
             ->where('medications.0.name', 'Aspirina')
             ->where('medications.0.dosage', '100 mg')
             ->where('medications.0.presentation', 'caplet')
+            ->where('medications.0.default_intake_quantity', 2)
             ->where('medications.0.minimum_stock', 3)
             ->where('medications.0.current_stock', 10)
             ->where('medications.0.is_low_stock', false)
             ->where('medications.1.name', 'Zinc')
             ->where('medications.1.presentation', 'pill')
+            ->where('medications.1.default_intake_quantity', 1)
             ->where('medications.1.notes', 'Con el almuerzo')
             ->where('medications.1.is_low_stock', true)
         );
@@ -58,6 +61,7 @@ it('stores a medication with initial stock and redirects to its detail page', fu
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
         'presentation' => 'dragee',
+        'default_intake_quantity' => 3,
         'minimum_stock' => 5,
         'initial_stock' => 12,
         'notes' => 'Tomar con alimentos',
@@ -73,6 +77,7 @@ it('stores a medication with initial stock and redirects to its detail page', fu
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
         'presentation' => 'dragee',
+        'default_intake_quantity' => 3,
         'minimum_stock' => 5,
         'current_stock' => 12,
         'notes' => 'Tomar con alimentos',
@@ -90,12 +95,14 @@ it('rejects invalid medication data with Spanish validation messages', function 
         ->post('/medications', [
             'name' => '   ',
             'presentation' => 'liquid',
+            'default_intake_quantity' => 0,
             'minimum_stock' => -1,
         ])
         ->assertRedirect('/medications/create')
         ->assertSessionHasErrors([
             'name' => 'El campo nombre es obligatorio.',
             'presentation' => 'El campo presentación seleccionado no es válido.',
+            'default_intake_quantity' => 'El campo dosis por toma debe ser al menos 1.',
             'minimum_stock' => 'El campo stock mínimo debe ser al menos 0.',
         ]);
 
@@ -117,7 +124,8 @@ it('uses the session locale for validation and flash messages', function () {
     $response->assertRedirect(route('medications.show', $medication))
         ->assertSessionHas('success', 'Medication added.');
 
-    expect($medication->presentation)->toBe(MedicationPresentation::Pill);
+    expect($medication->presentation)->toBe(MedicationPresentation::Pill)
+        ->and($medication->default_intake_quantity)->toBe(1);
 });
 
 it('shows a medication with its stock movements newest first', function () {
@@ -125,6 +133,7 @@ it('shows a medication with its stock movements newest first', function () {
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
         'presentation' => MedicationPresentation::Softgel,
+        'default_intake_quantity' => 2,
         'minimum_stock' => 5,
         'current_stock' => 7,
         'notes' => 'Tomar con alimentos',
@@ -150,6 +159,7 @@ it('shows a medication with its stock movements newest first', function () {
             ->where('medication.id', $medication->id)
             ->where('medication.name', 'Ibuprofeno')
             ->where('medication.presentation', 'softgel')
+            ->where('medication.default_intake_quantity', 2)
             ->where('medication.current_stock', 7)
             ->where('medication.minimum_stock', 5)
             ->where('medication.is_low_stock', false)
@@ -170,6 +180,7 @@ it('renders the edit medication form with the medication data', function () {
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
         'presentation' => MedicationPresentation::Capsule,
+        'default_intake_quantity' => 3,
         'minimum_stock' => 5,
         'current_stock' => 20,
         'notes' => 'Tomar con alimentos',
@@ -182,6 +193,7 @@ it('renders the edit medication form with the medication data', function () {
             ->where('medication.id', $medication->id)
             ->where('medication.name', 'Ibuprofeno')
             ->where('medication.presentation', 'capsule')
+            ->where('medication.default_intake_quantity', 3)
             ->where('medication.minimum_stock', 5)
             ->where('medication.current_stock', 20)
         );
@@ -192,6 +204,7 @@ it('updates medication details without changing its stock', function () {
         'name' => 'Ibuprofeno',
         'dosage' => '400 mg',
         'presentation' => MedicationPresentation::Pill,
+        'default_intake_quantity' => 1,
         'minimum_stock' => 5,
         'current_stock' => 20,
         'notes' => null,
@@ -201,6 +214,7 @@ it('updates medication details without changing its stock', function () {
         'name' => 'Ibuprofeno forte',
         'dosage' => '600 mg',
         'presentation' => 'chewable',
+        'default_intake_quantity' => 4,
         'minimum_stock' => 8,
         'notes' => 'Solo con receta',
     ])
@@ -212,6 +226,7 @@ it('updates medication details without changing its stock', function () {
         'name' => 'Ibuprofeno forte',
         'dosage' => '600 mg',
         'presentation' => 'chewable',
+        'default_intake_quantity' => 4,
         'minimum_stock' => 8,
         'current_stock' => 20,
         'notes' => 'Solo con receta',

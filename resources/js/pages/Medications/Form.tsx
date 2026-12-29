@@ -21,6 +21,7 @@ export default function MedicationForm({ medication }: MedicationFormProps) {
         name: medication?.name ?? '',
         dosage: medication?.dosage ?? '',
         presentation: medication?.presentation ?? 'pill',
+        default_intake_quantity: medication ? String(medication.default_intake_quantity) : '1',
         minimum_stock: medication ? String(medication.minimum_stock) : '0',
         initial_stock: '0',
         notes: medication?.notes ?? '',
@@ -33,6 +34,7 @@ export default function MedicationForm({ medication }: MedicationFormProps) {
             name: data.name,
             dosage: data.dosage.trim() === '' ? null : data.dosage,
             presentation: data.presentation,
+            default_intake_quantity: data.default_intake_quantity.trim() === '' ? 1 : Number(data.default_intake_quantity),
             minimum_stock: data.minimum_stock.trim() === '' ? 0 : Number(data.minimum_stock),
             ...(isEditing ? {} : { initial_stock: data.initial_stock.trim() === '' ? 0 : Number(data.initial_stock) }),
             notes: data.notes.trim() === '' ? null : data.notes,
@@ -108,6 +110,25 @@ export default function MedicationForm({ medication }: MedicationFormProps) {
                             </option>
                         ))}
                     </select>
+                </FormField>
+
+                <FormField
+                    id="medication-default-intake-quantity"
+                    label={t('medications.default_intake_quantity')}
+                    help={t('medications.default_intake_quantity_help')}
+                    error={form.errors.default_intake_quantity}
+                >
+                    <input
+                        id="medication-default-intake-quantity"
+                        type="number"
+                        required
+                        min={1}
+                        step={1}
+                        inputMode="numeric"
+                        value={form.data.default_intake_quantity}
+                        onChange={(event) => form.setData('default_intake_quantity', event.target.value)}
+                        className={inputClass}
+                    />
                 </FormField>
 
                 <div className="grid gap-5 sm:grid-cols-2">

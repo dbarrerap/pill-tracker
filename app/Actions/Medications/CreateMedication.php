@@ -14,7 +14,7 @@ class CreateMedication
     /**
      * Create a medication and record its initial stock when provided.
      *
-     * @param  array{name: string, dosage?: string|null, presentation?: string, minimum_stock?: int, initial_stock?: int, notes?: string|null}  $data
+     * @param  array{name: string, dosage?: string|null, presentation?: string, default_intake_quantity?: int, minimum_stock?: int, initial_stock?: int, notes?: string|null}  $data
      */
     public function handle(array $data): Medication
     {
@@ -22,6 +22,7 @@ class CreateMedication
             'name' => ['required', 'string', 'max:255'],
             'dosage' => ['nullable', 'string', 'max:255'],
             'presentation' => ['sometimes', Rule::enum(MedicationPresentation::class)],
+            'default_intake_quantity' => ['sometimes', 'integer', 'min:1'],
             'minimum_stock' => ['sometimes', 'integer', 'min:0'],
             'initial_stock' => ['sometimes', 'integer', 'min:0'],
             'notes' => ['nullable', 'string', 'max:2000'],
@@ -34,6 +35,7 @@ class CreateMedication
                 'name' => $validated['name'],
                 'dosage' => $validated['dosage'] ?? null,
                 'presentation' => $validated['presentation'] ?? MedicationPresentation::Pill->value,
+                'default_intake_quantity' => (int) ($validated['default_intake_quantity'] ?? 1),
                 'minimum_stock' => (int) ($validated['minimum_stock'] ?? 0),
                 'current_stock' => $initialStock,
                 'notes' => $validated['notes'] ?? null,

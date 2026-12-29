@@ -80,6 +80,8 @@ return [
         'dosage' => 'Concentración',
         'dosage_placeholder' => 'Ej. 500 mg',
         'dosage_help' => 'Cantidad de medicamento por pastilla, no cuántas tomas al día.',
+        'default_intake_quantity' => 'Dosis por toma',
+        'default_intake_quantity_help' => 'Unidades que tomas en cada toma. Se usarán como valor predeterminado al registrar una toma.',
         'presentation' => 'Presentación',
         'presentation_help' => 'Elige la forma de la pastilla.',
         'presentations' => [

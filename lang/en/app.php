@@ -80,6 +80,8 @@ return [
         'dosage' => 'Strength',
         'dosage_placeholder' => 'e.g. 500 mg',
         'dosage_help' => 'Amount of medication per pill, not how many you take per day.',
+        'default_intake_quantity' => 'Dose per intake',
+        'default_intake_quantity_help' => 'Units you take per intake. Used as the default when recording an intake.',
         'presentation' => 'Presentation',
         'presentation_help' => 'Choose the form of the pill.',
         'presentations' => [

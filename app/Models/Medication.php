@@ -26,6 +26,7 @@ class Medication extends Model
         'minimum_stock',
         'current_stock',
         'presentation',
+        'default_intake_quantity',
         'notes',
     ];
 
@@ -40,6 +41,7 @@ class Medication extends Model
             'minimum_stock' => 'integer',
             'current_stock' => 'integer',
             'presentation' => MedicationPresentation::class,
+            'default_intake_quantity' => 'integer',
         ];
     }
 
