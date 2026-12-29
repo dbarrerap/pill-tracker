@@ -77,8 +77,9 @@ return [
         'form_subtitle' => 'Elige la presentación, el stock mínimo y las unidades disponibles.',
         'name' => 'Nombre',
         'name_placeholder' => 'Ej. Ibuprofeno',
-        'dosage' => 'Dosis',
-        'dosage_placeholder' => 'Ej. 400 mg',
+        'dosage' => 'Concentración',
+        'dosage_placeholder' => 'Ej. 500 mg',
+        'dosage_help' => 'Cantidad de medicamento por pastilla, no cuántas tomas al día.',
         'presentation' => 'Presentación',
         'presentation_help' => 'Elige la forma de la pastilla.',
         'presentations' => [

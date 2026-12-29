@@ -17,7 +17,7 @@ return [
     'string' => 'The :attribute field must be a string.',
     'attributes' => [
         'bpm' => 'heart rate (bpm)',
-        'dosage' => 'dosage',
+        'dosage' => 'strength',
         'doctor_name' => 'attending doctor',
         'initial_stock' => 'initial stock',
         'location' => 'location',

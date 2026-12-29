@@ -77,8 +77,9 @@ return [
         'form_subtitle' => 'Choose the presentation, minimum stock and available units.',
         'name' => 'Name',
         'name_placeholder' => 'e.g. Ibuprofen',
-        'dosage' => 'Dosage',
-        'dosage_placeholder' => 'e.g. 400 mg',
+        'dosage' => 'Strength',
+        'dosage_placeholder' => 'e.g. 500 mg',
+        'dosage_help' => 'Amount of medication per pill, not how many you take per day.',
         'presentation' => 'Presentation',
         'presentation_help' => 'Choose the form of the pill.',
         'presentations' => [

@@ -70,7 +70,13 @@ export default function MedicationForm({ medication }: MedicationFormProps) {
                     />
                 </FormField>
 
-                <FormField id="medication-dosage" label={t('medications.dosage')} error={form.errors.dosage} optional>
+                <FormField
+                    id="medication-dosage"
+                    label={t('medications.dosage')}
+                    help={t('medications.dosage_help')}
+                    error={form.errors.dosage}
+                    optional
+                >
                     <input
                         id="medication-dosage"
                         type="text"

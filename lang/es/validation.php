@@ -17,7 +17,7 @@ return [
     'string' => 'El campo :attribute debe ser texto.',
     'attributes' => [
         'bpm' => 'frecuencia cardiaca (lpm)',
-        'dosage' => 'dosis',
+        'dosage' => 'concentración',
         'doctor_name' => 'médico tratante',
         'initial_stock' => 'stock inicial',
         'location' => 'lugar',
