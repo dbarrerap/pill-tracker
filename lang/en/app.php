@@ -63,6 +63,13 @@ return [
         'add_heart_rate' => 'Record heart rate',
         'add_appointment' => 'Schedule appointment',
         'view' => 'View',
+        'quick_intake_title' => 'Quick intake',
+        'quick_intake_help' => 'Choose a medication and record the intake without leaving Home.',
+        'quick_intake_medication' => 'Medication',
+        'quick_intake_medication_placeholder' => 'Select a medication',
+        'quick_intake_empty' => 'Add your first medication to record an intake from here.',
+        'quick_intake_optional_show' => 'Add date and notes',
+        'quick_intake_optional_hide' => 'Hide date and notes',
     ],
     'medications' => [
         'title' => 'Medications',

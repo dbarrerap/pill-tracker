@@ -15,6 +15,7 @@ it('renders an empty dashboard when there are no records', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Home')
+            ->has('medications', 0)
             ->has('lowStockMedications', 0)
             ->where('stats', [
                 'medications' => 0,
@@ -93,6 +94,22 @@ it('summarizes low stock medications, latest vitals and the next appointment', f
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Home')
+            ->has('medications', 3)
+            ->where('medications.0.name', 'Aspirina')
+            ->where('medications.0.dosage', '100 mg')
+            ->where('medications.0.presentation', 'pill')
+            ->where('medications.0.default_intake_quantity', 1)
+            ->where('medications.0.current_stock', 10)
+            ->where('medications.1.name', 'Ibuprofeno')
+            ->where('medications.1.dosage', '400 mg')
+            ->where('medications.1.presentation', 'capsule')
+            ->where('medications.1.default_intake_quantity', 2)
+            ->where('medications.1.current_stock', 5)
+            ->where('medications.2.name', 'Zinc')
+            ->where('medications.2.dosage', null)
+            ->where('medications.2.presentation', 'pill')
+            ->where('medications.2.default_intake_quantity', 1)
+            ->where('medications.2.current_stock', 0)
             ->has('lowStockMedications', 2)
             ->where('lowStockMedications.0.name', 'Ibuprofeno')
             ->where('lowStockMedications.0.dosage', '400 mg')

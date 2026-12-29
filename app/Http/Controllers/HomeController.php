@@ -33,22 +33,18 @@ class HomeController extends Controller
             ->first();
 
         return Inertia::render('Home', [
+            'medications' => Medication::query()
+                ->orderBy('name')
+                ->orderBy('id')
+                ->get()
+                ->map(fn (Medication $medication): array => $this->medicationPayload($medication))
+                ->all(),
             'lowStockMedications' => Medication::query()
                 ->lowStock()
                 ->orderBy('name')
                 ->orderBy('id')
                 ->get()
-                ->map(fn (Medication $medication): array => [
-                    'id' => $medication->id,
-                    'name' => $medication->name,
-                    'dosage' => $medication->dosage,
-                    'presentation' => $medication->presentation->value,
-                    'default_intake_quantity' => $medication->default_intake_quantity,
-                    'minimum_stock' => $medication->minimum_stock,
-                    'current_stock' => $medication->current_stock,
-                    'notes' => $medication->notes,
-                    'is_low_stock' => $medication->isLowStock(),
-                ])
+                ->map(fn (Medication $medication): array => $this->medicationPayload($medication))
                 ->all(),
             'stats' => [
                 'medications' => Medication::query()->count(),
@@ -77,5 +73,23 @@ class HomeController extends Controller
                 'notes' => $nextAppointment->notes,
             ],
         ]);
+    }
+
+    /**
+     * @return array{id: int, name: string, dosage: string|null, presentation: string, default_intake_quantity: int, minimum_stock: int, current_stock: int, notes: string|null, is_low_stock: bool}
+     */
+    private function medicationPayload(Medication $medication): array
+    {
+        return [
+            'id' => $medication->id,
+            'name' => $medication->name,
+            'dosage' => $medication->dosage,
+            'presentation' => $medication->presentation->value,
+            'default_intake_quantity' => $medication->default_intake_quantity,
+            'minimum_stock' => $medication->minimum_stock,
+            'current_stock' => $medication->current_stock,
+            'notes' => $medication->notes,
+            'is_low_stock' => $medication->isLowStock(),
+        ];
     }
 }

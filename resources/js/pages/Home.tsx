@@ -1,13 +1,17 @@
 import { Head, Link } from '@inertiajs/react';
+import { useState } from 'react';
+import { FormField } from '../components/FormField';
 import { AlertTriangleIcon, CalendarIcon, HeartPulseIcon, PillIcon, ScaleIcon } from '../components/Icons';
-import { PresentationIcon } from '../components/MedicationPresentation';
+import { MedicationIntakeForm } from '../components/MedicationIntakeForm';
+import { PresentationIcon, presentationLabelKey } from '../components/MedicationPresentation';
 import { AppLayout } from '../layouts/AppLayout';
 import { formatDateTime, formatWeight } from '../lib/format';
 import { useTranslation } from '../lib/i18n';
-import { cardClass } from '../lib/styles';
+import { cardClass, inputClass } from '../lib/styles';
 import type { Appointment, DashboardStats, HeartRateEntry, Medication, WeightEntry } from '../types';
 
 interface HomeProps {
+    medications: Medication[];
     lowStockMedications: Medication[];
     stats: DashboardStats;
     latestWeight: WeightEntry | null;
@@ -21,9 +25,19 @@ const actionLinkClass =
 const iconWrapClass =
     'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300';
 
-export default function Home({ lowStockMedications, stats, latestWeight, latestHeartRate, nextAppointment }: HomeProps) {
+export default function Home({
+    medications,
+    lowStockMedications,
+    stats,
+    latestWeight,
+    latestHeartRate,
+    nextAppointment,
+}: HomeProps) {
     const { t, locale } = useTranslation();
     const lowStockCount = lowStockMedications.length;
+    const [quickIntakeMedicationId, setQuickIntakeMedicationId] = useState('');
+    const quickIntakeMedication =
+        medications.find((medication) => String(medication.id) === quickIntakeMedicationId) ?? null;
 
     return (
         <AppLayout>
@@ -41,6 +55,96 @@ export default function Home({ lowStockMedications, stats, latestWeight, latestH
                     <p className="max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
                         {t('home.intro')}
                     </p>
+                </section>
+
+                <section aria-labelledby="quick-intake-heading" className={cardClass}>
+                    <div className="flex items-start gap-3">
+                        <span aria-hidden="true" className={iconWrapClass}>
+                            <PillIcon className="h-5 w-5" />
+                        </span>
+                        <div>
+                            <h2 id="quick-intake-heading" className="text-base font-bold text-slate-900 dark:text-white">
+                                {t('dashboard.quick_intake_title')}
+                            </h2>
+                            <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+                                {t('dashboard.quick_intake_help')}
+                            </p>
+                        </div>
+                    </div>
+
+                    {medications.length === 0 ? (
+                        <div className="mt-4 rounded-xl border border-dashed border-slate-300 px-4 py-4 dark:border-slate-700">
+                            <p className="text-sm text-slate-600 dark:text-slate-400">
+                                {t('dashboard.quick_intake_empty')}
+                            </p>
+                            <Link href="/medications/create" className={`mt-2 ${actionLinkClass}`}>
+                                {t('dashboard.add_medication')}
+                            </Link>
+                        </div>
+                    ) : (
+                        <div className="mt-4 space-y-4">
+                            <FormField id="quick-intake-medication" label={t('dashboard.quick_intake_medication')}>
+                                <select
+                                    id="quick-intake-medication"
+                                    required
+                                    value={quickIntakeMedicationId}
+                                    onChange={(event) => setQuickIntakeMedicationId(event.target.value)}
+                                    className={inputClass}
+                                >
+                                    <option value="" disabled>
+                                        {t('dashboard.quick_intake_medication_placeholder')}
+                                    </option>
+                                    {medications.map((medication) => (
+                                        <option key={medication.id} value={medication.id}>
+                                            {[
+                                                medication.name,
+                                                medication.dosage,
+                                                t(presentationLabelKey(medication.presentation)),
+                                            ]
+                                                .filter(Boolean)
+                                                .join(' · ')}
+                                        </option>
+                                    ))}
+                                </select>
+                            </FormField>
+
+                            {quickIntakeMedication ? (
+                                <>
+                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
+                                        <span
+                                            aria-hidden="true"
+                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+                                        >
+                                            <PresentationIcon
+                                                presentation={quickIntakeMedication.presentation}
+                                                className="h-4 w-4"
+                                            />
+                                        </span>
+                                        <span className="font-semibold text-slate-900 dark:text-white">
+                                            {t(presentationLabelKey(quickIntakeMedication.presentation))}
+                                        </span>
+                                        <span aria-hidden="true">·</span>
+                                        <span>
+                                            {t('medications.current_stock')}: {quickIntakeMedication.current_stock}{' '}
+                                            {t('medications.units')}
+                                        </span>
+                                        <span aria-hidden="true">·</span>
+                                        <span>
+                                            {t('medications.default_intake_quantity')}:{' '}
+                                            {quickIntakeMedication.default_intake_quantity} {t('medications.units')}
+                                        </span>
+                                    </div>
+
+                                    <MedicationIntakeForm
+                                        key={quickIntakeMedication.id}
+                                        medicationId={quickIntakeMedication.id}
+                                        defaultQuantity={quickIntakeMedication.default_intake_quantity}
+                                        collapseOptionalFields
+                                    />
+                                </>
+                            ) : null}
+                        </div>
+                    )}
                 </section>
 
                 {lowStockCount > 0 ? (

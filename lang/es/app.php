@@ -63,6 +63,13 @@ return [
         'add_heart_rate' => 'Registrar ritmo',
         'add_appointment' => 'Agendar cita',
         'view' => 'Ver',
+        'quick_intake_title' => 'Registro rápido',
+        'quick_intake_help' => 'Elige un medicamento y registra la toma sin salir de Inicio.',
+        'quick_intake_medication' => 'Medicamento',
+        'quick_intake_medication_placeholder' => 'Selecciona un medicamento',
+        'quick_intake_empty' => 'Agrega tu primer medicamento para registrar una toma desde aquí.',
+        'quick_intake_optional_show' => 'Añadir fecha y notas',
+        'quick_intake_optional_hide' => 'Ocultar fecha y notas',
     ],
     'medications' => [
         'title' => 'Medicamentos',

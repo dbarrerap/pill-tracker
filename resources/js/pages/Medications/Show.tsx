@@ -2,6 +2,7 @@ import { Head, Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { FormField } from '../../components/FormField';
+import { MedicationIntakeForm } from '../../components/MedicationIntakeForm';
 import { PresentationIcon, presentationLabelKey } from '../../components/MedicationPresentation';
 import { PageHeader } from '../../components/PageHeader';
 import { AppLayout } from '../../layouts/AppLayout';
@@ -43,32 +44,9 @@ function movementLabelKey(type: string): string {
     }
 }
 
-function QuantityStockForm({
-    medicationId,
-    mode,
-    defaultQuantity = 1,
-}: {
-    medicationId: number;
-    mode: 'intake' | 'restock';
-    defaultQuantity?: number;
-}) {
+function RestockForm({ medicationId }: { medicationId: number }) {
     const { t } = useTranslation();
-    const copy =
-        mode === 'intake'
-            ? {
-                  heading: 'medications.intake_heading',
-                  help: 'medications.intake_help',
-                  quantityLabel: 'medications.intake_quantity',
-                  submit: 'medications.intake_submit',
-              }
-            : {
-                  heading: 'medications.restock_heading',
-                  help: 'medications.restock_help',
-                  quantityLabel: 'medications.restock_quantity',
-                  submit: 'medications.restock_submit',
-              };
-
-    const form = useForm({ quantity: String(defaultQuantity), occurred_at: '', notes: '' });
+    const form = useForm({ quantity: '1', occurred_at: '', notes: '' });
 
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -78,7 +56,7 @@ function QuantityStockForm({
             occurred_at: localInputToIso(data.occurred_at),
             notes: data.notes.trim() === '' ? null : data.notes,
         }));
-        form.post(`/medications/${medicationId}/${mode}`, {
+        form.post(`/medications/${medicationId}/restock`, {
             preserveScroll: true,
             onSuccess: () => form.reset(),
         });
@@ -87,18 +65,13 @@ function QuantityStockForm({
     return (
         <form onSubmit={submit} className="space-y-4">
             <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">{t(copy.heading)}</h3>
-                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{t(copy.help)}</p>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">{t('medications.restock_heading')}</h3>
+                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{t('medications.restock_help')}</p>
             </div>
 
-            <FormField
-                id={`${mode}-quantity`}
-                label={t(copy.quantityLabel)}
-                help={mode === 'intake' ? t('medications.intake_quantity_help') : undefined}
-                error={form.errors.quantity}
-            >
+            <FormField id="restock-quantity" label={t('medications.restock_quantity')} error={form.errors.quantity}>
                 <input
-                    id={`${mode}-quantity`}
+                    id="restock-quantity"
                     type="number"
                     required
                     min={1}
@@ -111,14 +84,14 @@ function QuantityStockForm({
             </FormField>
 
             <FormField
-                id={`${mode}-occurred-at`}
+                id="restock-occurred-at"
                 label={t('medications.occurred_at')}
                 help={t('medications.occurred_at_help')}
                 error={form.errors.occurred_at}
                 optional
             >
                 <input
-                    id={`${mode}-occurred-at`}
+                    id="restock-occurred-at"
                     type="datetime-local"
                     value={form.data.occurred_at}
                     onChange={(event) => form.setData('occurred_at', event.target.value)}
@@ -126,9 +99,9 @@ function QuantityStockForm({
                 />
             </FormField>
 
-            <FormField id={`${mode}-notes`} label={t('common.notes')} error={form.errors.notes} optional>
+            <FormField id="restock-notes" label={t('common.notes')} error={form.errors.notes} optional>
                 <textarea
-                    id={`${mode}-notes`}
+                    id="restock-notes"
                     rows={2}
                     maxLength={2000}
                     placeholder={t('common.notes_placeholder')}
@@ -139,7 +112,7 @@ function QuantityStockForm({
             </FormField>
 
             <button type="submit" disabled={form.processing} className={btnPrimary}>
-                {form.processing ? t('common.saving') : t(copy.submit)}
+                {form.processing ? t('common.saving') : t('medications.restock_submit')}
             </button>
         </form>
     );
@@ -329,13 +302,20 @@ export default function MedicationShow({ medication, movements }: MedicationShow
 
                     <div className="mt-5">
                         {activeTab === 'intake' ? (
-                            <QuantityStockForm
-                                medicationId={medication.id}
-                                mode="intake"
-                                defaultQuantity={medication.default_intake_quantity}
-                            />
+                            <>
+                                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                                    {t('medications.intake_heading')}
+                                </h3>
+                                <p className="mt-0.5 mb-4 text-sm text-slate-600 dark:text-slate-400">
+                                    {t('medications.intake_help')}
+                                </p>
+                                <MedicationIntakeForm
+                                    medicationId={medication.id}
+                                    defaultQuantity={medication.default_intake_quantity}
+                                />
+                            </>
                         ) : null}
-                        {activeTab === 'restock' ? <QuantityStockForm medicationId={medication.id} mode="restock" /> : null}
+                        {activeTab === 'restock' ? <RestockForm medicationId={medication.id} /> : null}
                         {activeTab === 'adjust' ? (
                             <AdjustStockForm medicationId={medication.id} currentStock={medication.current_stock} />
                         ) : null}

@@ -31,6 +31,35 @@ it('records a medication intake and redirects back with a flash message', functi
         ->and($movement->notes)->toBe('Después del desayuno');
 });
 
+it('records an intake from the home quick form and redirects back to the dashboard', function () {
+    $medication = Medication::factory()->create([
+        'default_intake_quantity' => 2,
+        'minimum_stock' => 5,
+        'current_stock' => 10,
+    ]);
+
+    $this->from(route('home'))
+        ->post(route('medications.stock.intake', $medication), [
+            'quantity' => 2,
+            'occurred_at' => '2026-12-27 08:00:00',
+            'notes' => 'Desde Inicio',
+        ])
+        ->assertRedirect(route('home'))
+        ->assertSessionHas('success', 'Toma registrada.');
+
+    $this->assertDatabaseHas('medications', [
+        'id' => $medication->id,
+        'default_intake_quantity' => 2,
+        'current_stock' => 8,
+    ]);
+
+    $movement = $medication->stockMovements()->sole();
+
+    expect($movement->type)->toBe(MedicationMovementType::Intake)
+        ->and($movement->delta)->toBe(-2)
+        ->and($movement->notes)->toBe('Desde Inicio');
+});
+
 it('rejects an intake larger than the available stock with a localized error', function () {
     $medication = Medication::factory()->create(['current_stock' => 4]);
 
