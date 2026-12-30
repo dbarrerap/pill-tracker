@@ -56,6 +56,35 @@
     --theme-danger-border: #643234;
 }
 
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --theme-page: #dad3c6;
+    --theme-surface: #ffffff;
+    --theme-surface-muted: #f1ece3;
+    --theme-field: #ffffff;
+    --theme-border: #c9c0b2;
+    --theme-border-strong: #a99f8f;
+    --theme-ink: #072330;
+    --theme-ink-soft: #1f3640;
+    --theme-muted: #4a5c63;
+    --theme-subtle: #62737a;
+    --theme-accent: #d82219;
+    --theme-accent-hover: #b51b14;
+    --theme-accent-soft: #f9e2e0;
+    --theme-accent-ink: #ffffff;
+    --theme-accent-text: #b51b14;
+    --theme-success: #146c43;
+    --theme-success-soft: #e8f5ee;
+    --theme-success-border: #b6dfc7;
+    --theme-warning: #8a5200;
+    --theme-warning-soft: #fff3d6;
+    --theme-warning-border: #e6c77c;
+    --theme-danger: #a51d15;
+    --theme-danger-soft: #fde8e6;
+    --theme-danger-border: #f1b7b2;
+}
+
 @layer base {
     html {
         -webkit-tap-highlight-color: transparent;
