@@ -1,21 +1,68 @@
 @import 'tailwindcss';
 
-@theme {
-    --color-brand-50: #f0fdfa;
-    --color-brand-100: #ccfbf1;
-    --color-brand-200: #99f6e4;
-    --color-brand-300: #5eead4;
-    --color-brand-400: #2dd4bf;
-    --color-brand-500: #14b8a6;
-    --color-brand-600: #0f766e;
-    --color-brand-700: #115e59;
-    --color-brand-800: #134e4a;
-    --color-brand-900: #134e4a;
-    --color-brand-950: #042f2e;
+@theme inline {
+    --color-page: var(--theme-page);
+    --color-surface: var(--theme-surface);
+    --color-surface-muted: var(--theme-surface-muted);
+    --color-field: var(--theme-field);
+    --color-border: var(--theme-border);
+    --color-border-strong: var(--theme-border-strong);
+    --color-ink: var(--theme-ink);
+    --color-ink-soft: var(--theme-ink-soft);
+    --color-muted: var(--theme-muted);
+    --color-subtle: var(--theme-subtle);
+    --color-accent: var(--theme-accent);
+    --color-accent-hover: var(--theme-accent-hover);
+    --color-accent-soft: var(--theme-accent-soft);
+    --color-accent-ink: var(--theme-accent-ink);
+    --color-accent-text: var(--theme-accent-text);
+    --color-success: var(--theme-success);
+    --color-success-soft: var(--theme-success-soft);
+    --color-success-border: var(--theme-success-border);
+    --color-warning: var(--theme-warning);
+    --color-warning-soft: var(--theme-warning-soft);
+    --color-warning-border: var(--theme-warning-border);
+    --color-danger: var(--theme-danger);
+    --color-danger-soft: var(--theme-danger-soft);
+    --color-danger-border: var(--theme-danger-border);
+}
+
+:root {
+    color-scheme: dark;
+
+    --theme-page: #072330;
+    --theme-surface: #28393f;
+    --theme-surface-muted: #324850;
+    --theme-field: #1b3139;
+    --theme-border: #3a515a;
+    --theme-border-strong: #4a626c;
+    --theme-ink: #f5fafb;
+    --theme-ink-soft: #e2edf0;
+    --theme-muted: #b9cbd0;
+    --theme-subtle: #92aab1;
+    --theme-accent: #00e5fe;
+    --theme-accent-hover: #5cecff;
+    --theme-accent-soft: #0f3d48;
+    --theme-accent-ink: #072330;
+    --theme-accent-text: #00e5fe;
+    --theme-success: #7be3b3;
+    --theme-success-soft: #123b31;
+    --theme-success-border: #1f5b4a;
+    --theme-warning: #f5cf70;
+    --theme-warning-soft: #3a3113;
+    --theme-warning-border: #5d4d1f;
+    --theme-danger: #ff9e97;
+    --theme-danger-soft: #3d1e1f;
+    --theme-danger-border: #643234;
 }
 
 @layer base {
     html {
         -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background-color: var(--theme-page);
+        color: var(--theme-ink);
     }
 }

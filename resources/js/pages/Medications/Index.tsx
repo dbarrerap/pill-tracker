@@ -38,9 +38,9 @@ export default function MedicationsIndex({ medications }: MedicationsIndexProps)
             {lowStockMedications.length > 0 ? (
                 <section
                     aria-labelledby="medications-low-stock-heading"
-                    className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-100"
+                    className="mt-6 flex items-start gap-3 rounded-2xl border border-warning-border bg-warning-soft p-4 text-warning"
                 >
-                    <AlertTriangleIcon className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300" />
+                    <AlertTriangleIcon className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
                     <div>
                         <h2 id="medications-low-stock-heading" className="text-sm font-bold">
                             {t('medications.low_stock_title')}
@@ -81,7 +81,7 @@ export default function MedicationsIndex({ medications }: MedicationsIndexProps)
                                         <div className="flex min-w-0 items-start gap-3">
                                             <span
                                                 aria-hidden="true"
-                                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+                                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-text"
                                             >
                                                 <PresentationIcon
                                                     presentation={medication.presentation}
@@ -90,26 +90,26 @@ export default function MedicationsIndex({ medications }: MedicationsIndexProps)
                                             </span>
                                             <div className="min-w-0 space-y-2">
                                                 <div className="flex flex-wrap items-center gap-2">
-                                                    <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                                                    <h2 className="text-lg font-bold text-ink">
                                                         {medication.name}
                                                     </h2>
                                                     <span className={badge.className}>{badge.label}</span>
                                                 </div>
-                                                <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
+                                                <p className="text-sm font-medium text-muted">
                                                     {medication.dosage ? `${medication.dosage} · ` : ''}
                                                     {t(presentationLabelKey(medication.presentation))}
                                                 </p>
                                                 {medication.notes ? (
-                                                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                                    <p className="text-sm leading-relaxed text-muted">
                                                         {medication.notes}
                                                     </p>
                                                 ) : null}
-                                                <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                                    <span className="font-bold text-slate-900 dark:text-white">
+                                                <p className="text-sm font-medium text-ink-soft">
+                                                    <span className="font-bold text-ink">
                                                         {medication.current_stock}
                                                     </span>{' '}
                                                     {t('medications.units')}
-                                                    <span className="mx-1.5 text-slate-400">·</span>
+                                                    <span className="mx-1.5 text-subtle">·</span>
                                                     {t('medications.minimum_short', { count: medication.minimum_stock })}
                                                 </p>
                                             </div>

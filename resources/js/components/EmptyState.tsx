@@ -9,16 +9,16 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
     return (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-white/70 px-6 py-10 text-center dark:border-slate-700 dark:bg-slate-900/50">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border-strong bg-surface/70 px-6 py-10 text-center">
             <span
                 aria-hidden="true"
-                className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+                className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent-text"
             >
                 {icon}
             </span>
             <div className="space-y-1">
-                <h2 className="text-base font-semibold text-slate-900 dark:text-white">{title}</h2>
-                <p className="mx-auto max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                <h2 className="text-base font-semibold text-ink">{title}</h2>
+                <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted">
                     {description}
                 </p>
             </div>

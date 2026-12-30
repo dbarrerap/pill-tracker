@@ -13,13 +13,13 @@ interface VitalsIndexProps {
 }
 
 const actionLinkClass =
-    'inline-flex items-center text-sm font-semibold text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-brand-300';
+    'inline-flex items-center text-sm font-semibold text-accent-text underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 const iconWrapClass =
-    'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300';
+    'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-text';
 
 const fabClass =
-    'absolute right-4 bottom-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-900/20 transition hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600';
+    'absolute right-4 bottom-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent text-accent-ink shadow-lg shadow-accent/20 transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 export default function VitalsIndex({ latestWeight, latestHeartRate }: VitalsIndexProps) {
     const { t, locale } = useTranslation();
@@ -38,7 +38,7 @@ export default function VitalsIndex({ latestWeight, latestHeartRate }: VitalsInd
                                 <span aria-hidden="true" className={iconWrapClass}>
                                     <ScaleIcon className="h-5 w-5" />
                                 </span>
-                                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                                <h2 className="text-base font-bold text-ink">
                                     {t('weight.title')}
                                 </h2>
                             </div>
@@ -49,33 +49,33 @@ export default function VitalsIndex({ latestWeight, latestHeartRate }: VitalsInd
 
                         {latestWeight ? (
                             <div className="mt-4">
-                                <p className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                                <p className="text-3xl font-extrabold text-ink">
                                     {formatWeight(latestWeight.weight_kg, locale)}{' '}
-                                    <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
+                                    <span className="text-base font-semibold text-muted">
                                         {t('weight.unit')}
                                     </span>
                                 </p>
-                                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                                <p className="mt-1 text-sm text-muted">
                                     {t('weight.recorded_at')}{' '}
                                     <time
                                         dateTime={latestWeight.measured_at}
-                                        className="font-medium text-slate-800 dark:text-slate-200"
+                                        className="font-medium text-ink-soft"
                                     >
                                         {formatDateTime(latestWeight.measured_at, locale)}
                                     </time>
                                 </p>
                                 {latestWeight.notes ? (
-                                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                    <p className="mt-2 text-sm leading-relaxed text-muted">
                                         {latestWeight.notes}
                                     </p>
                                 ) : null}
                             </div>
                         ) : (
                             <div className="mt-4 space-y-1">
-                                <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                                <p className="text-sm font-semibold text-ink">
                                     {t('weight.empty_title')}
                                 </p>
-                                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                <p className="text-sm leading-relaxed text-muted">
                                     {t('weight.empty_description')}
                                 </p>
                             </div>
@@ -94,7 +94,7 @@ export default function VitalsIndex({ latestWeight, latestHeartRate }: VitalsInd
                                 <span aria-hidden="true" className={iconWrapClass}>
                                     <HeartPulseIcon className="h-5 w-5" />
                                 </span>
-                                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                                <h2 className="text-base font-bold text-ink">
                                     {t('heart_rate.title')}
                                 </h2>
                             </div>
@@ -105,33 +105,33 @@ export default function VitalsIndex({ latestWeight, latestHeartRate }: VitalsInd
 
                         {latestHeartRate ? (
                             <div className="mt-4">
-                                <p className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                                <p className="text-3xl font-extrabold text-ink">
                                     {latestHeartRate.bpm}{' '}
-                                    <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
+                                    <span className="text-base font-semibold text-muted">
                                         {t('heart_rate.unit')}
                                     </span>
                                 </p>
-                                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                                <p className="mt-1 text-sm text-muted">
                                     {t('heart_rate.recorded_at')}{' '}
                                     <time
                                         dateTime={latestHeartRate.measured_at}
-                                        className="font-medium text-slate-800 dark:text-slate-200"
+                                        className="font-medium text-ink-soft"
                                     >
                                         {formatDateTime(latestHeartRate.measured_at, locale)}
                                     </time>
                                 </p>
                                 {latestHeartRate.notes ? (
-                                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                    <p className="mt-2 text-sm leading-relaxed text-muted">
                                         {latestHeartRate.notes}
                                     </p>
                                 ) : null}
                             </div>
                         ) : (
                             <div className="mt-4 space-y-1">
-                                <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                                <p className="text-sm font-semibold text-ink">
                                     {t('heart_rate.empty_title')}
                                 </p>
-                                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                <p className="text-sm leading-relaxed text-muted">
                                     {t('heart_rate.empty_description')}
                                 </p>
                             </div>

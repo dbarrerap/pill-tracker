@@ -18,7 +18,7 @@ export function FormField({ id, label, error, help, optional, children }: FormFi
             <label htmlFor={id} className={labelClass}>
                 {label}
                 {optional ? (
-                    <span className="ml-1.5 text-xs font-normal text-slate-500 dark:text-slate-400">
+                    <span className="ml-1.5 text-xs font-normal text-muted">
                         ({t('common.optional')})
                     </span>
                 ) : null}

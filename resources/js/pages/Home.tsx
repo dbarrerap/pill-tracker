@@ -20,10 +20,10 @@ interface HomeProps {
 }
 
 const actionLinkClass =
-    'inline-flex items-center text-sm font-semibold text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-brand-300';
+    'inline-flex items-center text-sm font-semibold text-accent-text underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 const iconWrapClass =
-    'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300';
+    'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-text';
 
 export default function Home({
     medications,
@@ -50,18 +50,18 @@ export default function Home({
                             <PillIcon className="h-5 w-5" />
                         </span>
                         <div>
-                            <h2 id="quick-intake-heading" className="text-base font-bold text-slate-900 dark:text-white">
+                            <h2 id="quick-intake-heading" className="text-base font-bold text-ink">
                                 {t('dashboard.quick_intake_title')}
                             </h2>
-                            <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+                            <p className="mt-0.5 text-sm text-muted">
                                 {t('dashboard.quick_intake_help')}
                             </p>
                         </div>
                     </div>
 
                     {medications.length === 0 ? (
-                        <div className="mt-4 rounded-xl border border-dashed border-slate-300 px-4 py-4 dark:border-slate-700">
-                            <p className="text-sm text-slate-600 dark:text-slate-400">
+                        <div className="mt-4 rounded-xl border border-dashed border-border-strong px-4 py-4">
+                            <p className="text-sm text-muted">
                                 {t('dashboard.quick_intake_empty')}
                             </p>
                             <Link href="/medications/create" className={`mt-2 ${actionLinkClass}`}>
@@ -97,17 +97,17 @@ export default function Home({
 
                             {quickIntakeMedication ? (
                                 <>
-                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
+                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
                                         <span
                                             aria-hidden="true"
-                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-text"
                                         >
                                             <PresentationIcon
                                                 presentation={quickIntakeMedication.presentation}
                                                 className="h-4 w-4"
                                             />
                                         </span>
-                                        <span className="font-semibold text-slate-900 dark:text-white">
+                                        <span className="font-semibold text-ink">
                                             {t(presentationLabelKey(quickIntakeMedication.presentation))}
                                         </span>
                                         <span aria-hidden="true">·</span>
@@ -139,27 +139,27 @@ export default function Home({
                         <div className="flex items-start gap-3">
                             <span
                                 aria-hidden="true"
-                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-warning-soft text-warning"
                             >
                                 <AlertTriangleIcon className="h-5 w-5" />
                             </span>
                             <div>
-                                <h2 id="low-stock-heading" className="text-base font-bold text-slate-900 dark:text-white">
+                                <h2 id="low-stock-heading" className="text-base font-bold text-ink">
                                     {t('dashboard.low_stock_title')}
                                 </h2>
-                                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+                                <p className="mt-0.5 text-sm text-muted">
                                     {t('dashboard.low_stock_hint')}
                                 </p>
                             </div>
                         </div>
 
-                        <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+                        <ul className="mt-4 divide-y divide-border">
                             {lowStockMedications.map((medication) => (
                                 <li key={medication.id} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                                     <div className="flex min-w-0 items-center gap-3">
                                         <span
                                             aria-hidden="true"
-                                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+                                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-warning-soft text-warning"
                                         >
                                             <PresentationIcon
                                                 presentation={medication.presentation}
@@ -167,16 +167,16 @@ export default function Home({
                                             />
                                         </span>
                                         <div className="min-w-0">
-                                            <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                                            <p className="truncate text-sm font-semibold text-ink">
                                                 {medication.name}
                                                 {medication.dosage ? (
-                                                    <span className="font-normal text-slate-500 dark:text-slate-400">
+                                                    <span className="font-normal text-muted">
                                                         {' '}
                                                         · {medication.dosage}
                                                     </span>
                                                 ) : null}
                                             </p>
-                                            <p className="text-xs text-slate-600 dark:text-slate-400">
+                                            <p className="text-xs text-muted">
                                                 {t('dashboard.low_stock_item', {
                                                     current: medication.current_stock,
                                                     minimum: medication.minimum_stock,
@@ -204,14 +204,14 @@ export default function Home({
                                 {t('dashboard.view')}
                             </Link>
                         </div>
-                        <h2 className="mt-3 text-sm font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                        <h2 className="mt-3 text-sm font-semibold tracking-wide text-muted uppercase">
                             {t('nav.medications')}
                         </h2>
-                        <p className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+                        <p className="mt-1 text-lg font-bold text-ink">
                             {t('dashboard.medications_count', { count: stats.medications })}
                         </p>
                         {lowStockCount > 0 ? (
-                            <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+                            <p className="mt-0.5 text-sm text-muted">
                                 {t('dashboard.low_stock_count', { count: lowStockCount })}
                             </p>
                         ) : null}
@@ -229,27 +229,27 @@ export default function Home({
                                 {t('dashboard.view')}
                             </Link>
                         </div>
-                        <h2 className="mt-3 text-sm font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                        <h2 className="mt-3 text-sm font-semibold tracking-wide text-muted uppercase">
                             {t('dashboard.latest_heart_rate')}
                         </h2>
                         {latestHeartRate ? (
                             <>
-                                <p className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
+                                <p className="mt-1 text-2xl font-extrabold text-ink">
                                     {latestHeartRate.bpm}{' '}
-                                    <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
+                                    <span className="text-base font-semibold text-muted">
                                         {t('heart_rate.unit')}
                                     </span>
                                 </p>
-                                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+                                <p className="mt-0.5 text-sm text-muted">
                                     {formatDateTime(latestHeartRate.measured_at, locale)}
                                 </p>
                             </>
                         ) : (
-                            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                            <p className="mt-1 text-sm text-muted">
                                 {t('dashboard.no_records')}
                             </p>
                         )}
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-500">
+                        <p className="mt-0.5 text-xs text-muted">
                             {t('dashboard.records_count', { count: stats.heart_rate_entries })}
                         </p>
                         <Link href="/heart-rate/create" className={`mt-4 ${actionLinkClass}`}>
@@ -266,27 +266,27 @@ export default function Home({
                                 {t('dashboard.view')}
                             </Link>
                         </div>
-                        <h2 className="mt-3 text-sm font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                        <h2 className="mt-3 text-sm font-semibold tracking-wide text-muted uppercase">
                             {t('dashboard.latest_weight')}
                         </h2>
                         {latestWeight ? (
                             <>
-                                <p className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
+                                <p className="mt-1 text-2xl font-extrabold text-ink">
                                     {formatWeight(latestWeight.weight_kg, locale)}{' '}
-                                    <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
+                                    <span className="text-base font-semibold text-muted">
                                         {t('weight.unit')}
                                     </span>
                                 </p>
-                                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+                                <p className="mt-0.5 text-sm text-muted">
                                     {formatDateTime(latestWeight.measured_at, locale)}
                                 </p>
                             </>
                         ) : (
-                            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                            <p className="mt-1 text-sm text-muted">
                                 {t('dashboard.no_records')}
                             </p>
                         )}
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-500">
+                        <p className="mt-0.5 text-xs text-muted">
                             {t('dashboard.records_count', { count: stats.weight_entries })}
                         </p>
                         <Link href="/weight/create" className={`mt-4 ${actionLinkClass}`}>
@@ -303,29 +303,29 @@ export default function Home({
                                 {t('dashboard.view')}
                             </Link>
                         </div>
-                        <h2 className="mt-3 text-sm font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                        <h2 className="mt-3 text-sm font-semibold tracking-wide text-muted uppercase">
                             {t('dashboard.next_appointment')}
                         </h2>
                         {nextAppointment ? (
                             <>
-                                <p className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+                                <p className="mt-1 text-lg font-bold text-ink">
                                     {nextAppointment.doctor_name}
                                 </p>
                                 {nextAppointment.specialty ? (
-                                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                                    <p className="text-sm text-muted">
                                         {nextAppointment.specialty}
                                     </p>
                                 ) : null}
-                                <p className="mt-0.5 text-sm font-medium text-brand-700 dark:text-brand-300">
+                                <p className="mt-0.5 text-sm font-medium text-accent-text">
                                     {formatDateTime(nextAppointment.scheduled_at, locale)}
                                 </p>
                             </>
                         ) : (
-                            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                            <p className="mt-1 text-sm text-muted">
                                 {t('dashboard.no_upcoming_appointment')}
                             </p>
                         )}
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-500">
+                        <p className="mt-0.5 text-xs text-muted">
                             {t('dashboard.appointments_count', { count: stats.appointments })}
                         </p>
                         <Link href="/appointments/create" className={`mt-4 ${actionLinkClass}`}>

@@ -21,25 +21,25 @@ function AppointmentCard({ appointment, onDelete }: { appointment: Appointment; 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white">{appointment.doctor_name}</h3>
+                        <h3 className="text-lg font-bold text-ink">{appointment.doctor_name}</h3>
                         {appointment.specialty ? (
-                            <span className="text-sm font-medium text-slate-600 dark:text-slate-400">
+                            <span className="text-sm font-medium text-muted">
                                 {appointment.specialty}
                             </span>
                         ) : null}
                     </div>
-                    <p className="text-sm font-medium text-brand-700 dark:text-brand-300">
+                    <p className="text-sm font-medium text-accent-text">
                         <time dateTime={appointment.scheduled_at}>
                             {formatDateTime(appointment.scheduled_at, locale)}
                         </time>
                     </p>
                     {appointment.location ? (
-                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                        <p className="text-sm text-muted">
                             {t('appointments.location')}: {appointment.location}
                         </p>
                     ) : null}
                     {appointment.notes ? (
-                        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        <p className="text-sm leading-relaxed text-muted">
                             {appointment.notes}
                         </p>
                     ) : null}
@@ -81,7 +81,7 @@ export default function AppointmentsIndex({ upcoming, past }: AppointmentsIndexP
             </PageHeader>
 
             <section className="mt-6" aria-labelledby="upcoming-appointments-heading">
-                <h2 id="upcoming-appointments-heading" className="text-lg font-bold text-slate-900 dark:text-white">
+                <h2 id="upcoming-appointments-heading" className="text-lg font-bold text-ink">
                     {t('appointments.upcoming_title')}
                 </h2>
 
@@ -109,12 +109,12 @@ export default function AppointmentsIndex({ upcoming, past }: AppointmentsIndexP
             </section>
 
             <section className="mt-8" aria-labelledby="past-appointments-heading">
-                <h2 id="past-appointments-heading" className="text-lg font-bold text-slate-900 dark:text-white">
+                <h2 id="past-appointments-heading" className="text-lg font-bold text-ink">
                     {t('appointments.past_title')}
                 </h2>
 
                 {past.length === 0 ? (
-                    <p className="mt-3 rounded-2xl border border-dashed border-slate-300 px-4 py-5 text-sm text-slate-600 dark:border-slate-700 dark:text-slate-400">
+                    <p className="mt-3 rounded-2xl border border-dashed border-border-strong px-4 py-5 text-sm text-muted">
                         {t('appointments.past_empty')}
                     </p>
                 ) : (

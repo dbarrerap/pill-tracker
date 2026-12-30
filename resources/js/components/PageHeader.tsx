@@ -17,18 +17,18 @@ export function PageHeader({ title, subtitle, backHref, backLabel, children }: P
                 {backHref && backLabel ? (
                     <Link
                         href={backHref}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-brand-300"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                         <ArrowLeftIcon className="h-4 w-4" />
                         {backLabel}
                     </Link>
                 ) : null}
                 <div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                    <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
                         {title}
                     </h1>
                     {subtitle ? (
-                        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
                             {subtitle}
                         </p>
                     ) : null}

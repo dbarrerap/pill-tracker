@@ -13,7 +13,7 @@ interface MedicationIntakeFormProps {
 }
 
 const optionalToggleClass =
-    'inline-flex items-center text-sm font-semibold text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-brand-300';
+    'inline-flex items-center text-sm font-semibold text-accent-text underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 export function MedicationIntakeForm({
     medicationId,

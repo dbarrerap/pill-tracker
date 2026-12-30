@@ -21,7 +21,7 @@ export function MainNav() {
     return (
         <>
             <nav aria-label={t('nav.aria_label')} className="mt-5 hidden sm:block">
-                <div className="flex gap-1 overflow-x-auto rounded-2xl border border-slate-200 bg-slate-100/70 p-1 dark:border-slate-800 dark:bg-slate-900/70">
+                <div className="flex gap-1 overflow-x-auto rounded-2xl border border-border bg-surface-muted/70 p-1">
                     {navItems.map((item) => {
                         const isActive = item.sections.some((section) => matchesSection(path, section));
 
@@ -30,10 +30,10 @@ export function MainNav() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={isActive ? 'page' : undefined}
-                                className={`shrink-0 rounded-xl px-3 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
+                                className={`shrink-0 rounded-xl px-3 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                                     isActive
-                                        ? 'bg-brand-600 text-white shadow-sm'
-                                        : 'text-slate-600 hover:bg-white hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                                        ? 'bg-accent text-accent-ink shadow-sm'
+                                        : 'text-muted hover:bg-surface hover:text-ink'
                                 }`}
                             >
                                 {t(`nav.${item.key}`)}
@@ -45,7 +45,7 @@ export function MainNav() {
 
             <nav
                 aria-label={t('nav.aria_label')}
-                className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur sm:hidden dark:border-slate-800 dark:bg-slate-900/95"
+                className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.18)] backdrop-blur sm:hidden"
             >
                 <div className="mx-auto grid max-w-4xl grid-cols-4 gap-1 px-2 py-1.5">
                     {navItems.map((item) => {
@@ -57,10 +57,10 @@ export function MainNav() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={isActive ? 'page' : undefined}
-                                className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[11px] leading-tight font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
+                                className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[11px] leading-tight font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                                     isActive
-                                        ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300'
-                                        : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
+                                        ? 'bg-accent-soft text-accent-text'
+                                        : 'text-muted hover:bg-surface-muted hover:text-ink'
                                 }`}
                             >
                                 <Icon className="h-5 w-5 shrink-0" />

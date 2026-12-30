@@ -53,20 +53,20 @@ export default function HeartRateIndex({ entries }: HeartRateIndexProps) {
                             <li key={entry.id} className={cardClass}>
                                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                                     <div className="min-w-0 space-y-1">
-                                        <p className="text-2xl font-extrabold text-slate-900 dark:text-white">
+                                        <p className="text-2xl font-extrabold text-ink">
                                             {entry.bpm}{' '}
-                                            <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
+                                            <span className="text-base font-semibold text-muted">
                                                 {t('heart_rate.unit')}
                                             </span>
                                         </p>
-                                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                                        <p className="text-sm text-muted">
                                             {t('heart_rate.recorded_at')}{' '}
-                                            <time dateTime={entry.measured_at} className="font-medium text-slate-800 dark:text-slate-200">
+                                            <time dateTime={entry.measured_at} className="font-medium text-ink-soft">
                                                 {formatDateTime(entry.measured_at, locale)}
                                             </time>
                                         </p>
                                         {entry.notes ? (
-                                            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                            <p className="text-sm leading-relaxed text-muted">
                                                 {entry.notes}
                                             </p>
                                         ) : null}

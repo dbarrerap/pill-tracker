@@ -65,8 +65,8 @@ function RestockForm({ medicationId }: { medicationId: number }) {
     return (
         <form onSubmit={submit} className="space-y-4">
             <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">{t('medications.restock_heading')}</h3>
-                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{t('medications.restock_help')}</p>
+                <h3 className="text-base font-bold text-ink">{t('medications.restock_heading')}</h3>
+                <p className="mt-0.5 text-sm text-muted">{t('medications.restock_help')}</p>
             </div>
 
             <FormField id="restock-quantity" label={t('medications.restock_quantity')} error={form.errors.quantity}>
@@ -139,8 +139,8 @@ function AdjustStockForm({ medicationId, currentStock }: { medicationId: number;
     return (
         <form onSubmit={submit} className="space-y-4">
             <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">{t('medications.adjust_heading')}</h3>
-                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{t('medications.adjust_help')}</p>
+                <h3 className="text-base font-bold text-ink">{t('medications.adjust_heading')}</h3>
+                <p className="mt-0.5 text-sm text-muted">{t('medications.adjust_help')}</p>
             </div>
 
             <FormField id="adjust-new-stock" label={t('medications.adjust_new_stock')} error={form.errors.new_stock}>
@@ -234,29 +234,29 @@ export default function MedicationShow({ medication, movements }: MedicationShow
                     <div className="flex items-start gap-3">
                         <span
                             aria-hidden="true"
-                            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+                            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent-text"
                         >
                             <PresentationIcon presentation={medication.presentation} className="h-7 w-7" />
                         </span>
                         <div>
-                            <p className="text-sm font-semibold text-brand-700 dark:text-brand-300">
+                            <p className="text-sm font-semibold text-accent-text">
                                 {t(presentationLabelKey(medication.presentation))}
                             </p>
-                            <p className="mt-0.5 text-sm font-medium text-slate-500 dark:text-slate-400">
+                            <p className="mt-0.5 text-sm font-medium text-muted">
                                 {t('medications.current_stock')}
                             </p>
-                            <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
+                            <p className="mt-1 text-3xl font-extrabold text-ink">
                                 {medication.current_stock}{' '}
-                                <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
+                                <span className="text-base font-semibold text-muted">
                                     {t('medications.units')}
                                 </span>
                             </p>
-                            <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">
+                            <p className="mt-1 text-sm font-medium text-muted">
                                 {t('medications.minimum_short', { count: medication.minimum_stock })}
                             </p>
-                            <p className="mt-0.5 text-sm font-medium text-slate-600 dark:text-slate-400">
+                            <p className="mt-0.5 text-sm font-medium text-muted">
                                 {t('medications.default_intake_quantity')}:{' '}
-                                <span className="font-semibold text-slate-900 dark:text-white">
+                                <span className="font-semibold text-ink">
                                     {medication.default_intake_quantity} {t('medications.units')}
                                 </span>
                             </p>
@@ -265,7 +265,7 @@ export default function MedicationShow({ medication, movements }: MedicationShow
                     <span className={badge.className}>{badge.label}</span>
                 </div>
                 {medication.notes ? (
-                    <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                    <p className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-muted">
                         {medication.notes}
                     </p>
                 ) : null}
@@ -273,15 +273,15 @@ export default function MedicationShow({ medication, movements }: MedicationShow
 
             <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:items-start">
                 <section className={cardClass} aria-labelledby="stock-actions-heading">
-                    <h2 id="stock-actions-heading" className="text-lg font-bold text-slate-900 dark:text-white">
+                    <h2 id="stock-actions-heading" className="text-lg font-bold text-ink">
                         {t('medications.stock_title')}
                     </h2>
-                    <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{t('medications.stock_help')}</p>
+                    <p className="mt-0.5 text-sm text-muted">{t('medications.stock_help')}</p>
 
                     <div
                         role="group"
                         aria-label={t('medications.stock_actions')}
-                        className="mt-4 flex gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800/70"
+                        className="mt-4 flex gap-1 rounded-xl bg-surface-muted p-1"
                     >
                         {tabKeys.map((tab) => (
                             <button
@@ -289,10 +289,10 @@ export default function MedicationShow({ medication, movements }: MedicationShow
                                 type="button"
                                 aria-pressed={activeTab === tab}
                                 onClick={() => setActiveTab(tab)}
-                                className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
+                                className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                                     activeTab === tab
-                                        ? 'bg-white text-brand-700 shadow-sm dark:bg-slate-950 dark:text-brand-300'
-                                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                                        ? 'bg-surface text-accent-text shadow-sm'
+                                        : 'text-muted hover:text-ink'
                                 }`}
                             >
                                 {t(`medications.${tab}_tab`)}
@@ -303,10 +303,10 @@ export default function MedicationShow({ medication, movements }: MedicationShow
                     <div className="mt-5">
                         {activeTab === 'intake' ? (
                             <>
-                                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                                <h3 className="text-base font-bold text-ink">
                                     {t('medications.intake_heading')}
                                 </h3>
-                                <p className="mt-0.5 mb-4 text-sm text-slate-600 dark:text-slate-400">
+                                <p className="mt-0.5 mb-4 text-sm text-muted">
                                     {t('medications.intake_help')}
                                 </p>
                                 <MedicationIntakeForm
@@ -323,38 +323,38 @@ export default function MedicationShow({ medication, movements }: MedicationShow
                 </section>
 
                 <section className={cardClass} aria-labelledby="stock-history-heading">
-                    <h2 id="stock-history-heading" className="text-lg font-bold text-slate-900 dark:text-white">
+                    <h2 id="stock-history-heading" className="text-lg font-bold text-ink">
                         {t('medications.history_title')}
                     </h2>
 
                     {movements.length === 0 ? (
-                        <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">{t('medications.history_empty')}</p>
+                        <p className="mt-4 text-sm text-muted">{t('medications.history_empty')}</p>
                     ) : (
-                        <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+                        <ul className="mt-3 divide-y divide-border">
                             {movements.map((movement) => (
                                 <li key={movement.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                                     <div className="min-w-0">
-                                        <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                                        <p className="text-sm font-semibold text-ink">
                                             {t(movementLabelKey(movement.type))}{' '}
                                             <span
                                                 className={`font-bold ${
                                                     movement.delta > 0
-                                                        ? 'text-emerald-700 dark:text-emerald-300'
-                                                        : 'text-rose-700 dark:text-rose-300'
+                                                        ? 'text-success'
+                                                        : 'text-danger'
                                                 }`}
                                             >
                                                 {signedDelta(movement.delta)} {t('medications.units')}
                                             </span>
                                         </p>
                                         {movement.notes ? (
-                                            <p className="mt-0.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                            <p className="mt-0.5 text-sm leading-relaxed text-muted">
                                                 {movement.notes}
                                             </p>
                                         ) : null}
                                     </div>
                                     <time
                                         dateTime={movement.occurred_at}
-                                        className="shrink-0 text-xs font-medium text-slate-500 dark:text-slate-400"
+                                        className="shrink-0 text-xs font-medium text-muted"
                                     >
                                         {formatDateTime(movement.occurred_at, locale)}
                                     </time>
