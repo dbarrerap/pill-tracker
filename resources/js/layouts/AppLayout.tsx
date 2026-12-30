@@ -2,13 +2,21 @@ import { Link, router, usePage } from '@inertiajs/react';
 import { useEffect, type PropsWithChildren } from 'react';
 import { CheckCircleIcon, PillIcon } from '../components/Icons';
 import { MainNav } from '../components/MainNav';
-import { getStoredLocale, storeLocale } from '../lib/preferences';
+import { getStoredLocale } from '../lib/preferences';
 import type { SharedProps } from '../types';
+
+let localeBootSyncAttempted = false;
 
 export function AppLayout({ children }: PropsWithChildren) {
     const { translations, flash, locale, supportedLocales } = usePage<SharedProps>().props;
 
     useEffect(() => {
+        if (localeBootSyncAttempted) {
+            return;
+        }
+
+        localeBootSyncAttempted = true;
+
         const storedLocale = getStoredLocale(supportedLocales);
 
         if (storedLocale === null || storedLocale === locale) {
@@ -21,7 +29,6 @@ export function AppLayout({ children }: PropsWithChildren) {
             {
                 preserveScroll: true,
                 preserveState: false,
-                onSuccess: () => storeLocale(storedLocale),
             },
         );
     }, [locale, supportedLocales]);

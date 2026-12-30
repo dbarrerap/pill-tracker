@@ -12,13 +12,14 @@ export function LanguageSwitcher() {
             return;
         }
 
+        storeLocale(nextLocale);
         setProcessing(true);
         router.post(
             `/locale/${nextLocale}`,
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => storeLocale(nextLocale),
+                onError: () => storeLocale(locale),
                 onFinish: () => setProcessing(false),
             },
         );
