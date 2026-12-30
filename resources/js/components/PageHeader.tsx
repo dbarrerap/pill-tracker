@@ -17,7 +17,7 @@ export function PageHeader({ title, subtitle, backHref, backLabel, children }: P
                 {backHref && backLabel ? (
                     <Link
                         href={backHref}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                     >
                         <ArrowLeftIcon className="h-4 w-4" />
                         {backLabel}

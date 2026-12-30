@@ -74,7 +74,7 @@ export default function SettingsIndex() {
                                     type="button"
                                     aria-pressed={isActive}
                                     onClick={() => selectTheme(value)}
-                                    className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                                    className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
                                         isActive
                                             ? 'border-accent bg-accent-soft text-accent-text'
                                             : 'border-border-strong bg-field text-muted hover:bg-surface-muted hover:text-ink'

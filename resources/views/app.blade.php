@@ -4,11 +4,11 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <meta name="theme-color" content="#072330">
+        <meta name="theme-color" content="#091722">
         <script>
             (function () {
                 var themeKey = 'pill-tracker:theme';
-                var colors = { dark: '#072330', light: '#dad3c6' };
+                var colors = { dark: '#091722', light: '#f5f5f6' };
                 var theme = 'dark';
 
                 try {

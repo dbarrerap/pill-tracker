@@ -39,7 +39,7 @@ export function AppLayout({ children }: PropsWithChildren) {
                 <header className="flex items-center justify-between gap-3">
                     <Link
                         href="/"
-                        className="flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                        className="flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                     >
                         <span
                             aria-hidden="true"

@@ -2,6 +2,7 @@
 
 @theme inline {
     --color-page: var(--theme-page);
+    --color-page-top: var(--theme-page-top);
     --color-surface: var(--theme-surface);
     --color-surface-muted: var(--theme-surface-muted);
     --color-field: var(--theme-field);
@@ -16,6 +17,7 @@
     --color-accent-soft: var(--theme-accent-soft);
     --color-accent-ink: var(--theme-accent-ink);
     --color-accent-text: var(--theme-accent-text);
+    --color-focus: var(--theme-focus);
     --color-success: var(--theme-success);
     --color-success-soft: var(--theme-success-soft);
     --color-success-border: var(--theme-success-border);
@@ -25,64 +27,77 @@
     --color-danger: var(--theme-danger);
     --color-danger-soft: var(--theme-danger-soft);
     --color-danger-border: var(--theme-danger-border);
+    --color-info: var(--theme-info);
+    --color-info-soft: var(--theme-info-soft);
+    --color-info-border: var(--theme-info-border);
 }
 
 :root {
     color-scheme: dark;
 
-    --theme-page: #072330;
-    --theme-surface: #28393f;
-    --theme-surface-muted: #324850;
-    --theme-field: #1b3139;
-    --theme-border: #3a515a;
-    --theme-border-strong: #4a626c;
-    --theme-ink: #f5fafb;
-    --theme-ink-soft: #e2edf0;
-    --theme-muted: #b9cbd0;
-    --theme-subtle: #92aab1;
-    --theme-accent: #00e5fe;
-    --theme-accent-hover: #5cecff;
-    --theme-accent-soft: #0f3d48;
-    --theme-accent-ink: #072330;
-    --theme-accent-text: #00e5fe;
-    --theme-success: #7be3b3;
-    --theme-success-soft: #123b31;
-    --theme-success-border: #1f5b4a;
-    --theme-warning: #f5cf70;
-    --theme-warning-soft: #3a3113;
-    --theme-warning-border: #5d4d1f;
-    --theme-danger: #ff9e97;
-    --theme-danger-soft: #3d1e1f;
-    --theme-danger-border: #643234;
+    --theme-page: #091722;
+    --theme-page-top: #072531;
+    --theme-surface: #132a36;
+    --theme-surface-muted: #243642;
+    --theme-field: #091722;
+    --theme-border: #2b4653;
+    --theme-border-strong: #3a5967;
+    --theme-ink: #f2f8fa;
+    --theme-ink-soft: #d8e4e8;
+    --theme-muted: #9aaeb8;
+    --theme-subtle: #879da7;
+    --theme-accent: #00e5ff;
+    --theme-accent-hover: #5ceeff;
+    --theme-accent-soft: #0f3a47;
+    --theme-accent-ink: #06262e;
+    --theme-accent-text: #00e5ff;
+    --theme-focus: #5ceeff;
+    --theme-success: #3ddc97;
+    --theme-success-soft: #12382f;
+    --theme-success-border: #1d6149;
+    --theme-warning: #f5d58a;
+    --theme-warning-soft: #37362a;
+    --theme-warning-border: #665e42;
+    --theme-danger: #ff7a85;
+    --theme-danger-soft: #3d2029;
+    --theme-danger-border: #6e3640;
+    --theme-info: #8fcbff;
+    --theme-info-soft: #14324a;
+    --theme-info-border: #335877;
 }
 
 :root[data-theme="light"] {
     color-scheme: light;
 
-    --theme-page: #dad3c6;
+    --theme-page: #f5f5f6;
+    --theme-page-top: #c8100f;
     --theme-surface: #ffffff;
-    --theme-surface-muted: #f1ece3;
+    --theme-surface-muted: #f5f5f6;
     --theme-field: #ffffff;
-    --theme-border: #c9c0b2;
-    --theme-border-strong: #a99f8f;
-    --theme-ink: #072330;
-    --theme-ink-soft: #1f3640;
-    --theme-muted: #4a5c63;
-    --theme-subtle: #62737a;
-    --theme-accent: #d82219;
-    --theme-accent-hover: #b51b14;
-    --theme-accent-soft: #f9e2e0;
+    --theme-border: #e2e2e5;
+    --theme-border-strong: #c4c5ca;
+    --theme-ink: #1a1a1d;
+    --theme-ink-soft: #33343a;
+    --theme-muted: #5f6067;
+    --theme-subtle: #6e7077;
+    --theme-accent: #c8100f;
+    --theme-accent-hover: #a50d0c;
+    --theme-accent-soft: #fdecec;
     --theme-accent-ink: #ffffff;
-    --theme-accent-text: #b51b14;
+    --theme-accent-text: #c8100f;
+    --theme-focus: #1f5f8b;
     --theme-success: #146c43;
-    --theme-success-soft: #e8f5ee;
-    --theme-success-border: #b6dfc7;
-    --theme-warning: #8a5200;
-    --theme-warning-soft: #fff3d6;
-    --theme-warning-border: #e6c77c;
-    --theme-danger: #a51d15;
-    --theme-danger-soft: #fde8e6;
-    --theme-danger-border: #f1b7b2;
+    --theme-success-soft: #e6f4ec;
+    --theme-success-border: #bcd9ca;
+    --theme-warning: #8a5300;
+    --theme-warning-soft: #fff3dc;
+    --theme-warning-border: #e8d3b0;
+    --theme-danger: #8e0b2f;
+    --theme-danger-soft: #fbe7ed;
+    --theme-danger-border: #e5bbc7;
+    --theme-info: #1f5f8b;
+    --theme-info-soft: #e8f4f8;
+    --theme-info-border: #c0d6e2;
 }
 
 @layer base {

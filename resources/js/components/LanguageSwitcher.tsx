@@ -43,7 +43,7 @@ export function LanguageSwitcher() {
                         aria-pressed={isActive}
                         disabled={processing}
                         onClick={() => changeLocale(code)}
-                        className={`flex items-center justify-center rounded-xl border px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-60 ${
+                        className={`flex items-center justify-center rounded-xl border px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-wait disabled:opacity-60 ${
                             isActive
                                 ? 'border-accent bg-accent-soft text-accent-text'
                                 : 'border-border-strong bg-field text-muted hover:bg-surface-muted hover:text-ink'

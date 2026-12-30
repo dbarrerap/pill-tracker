@@ -5,8 +5,8 @@ export type Theme = 'light' | 'dark';
 export const defaultTheme: Theme = 'dark';
 
 const themeColors: Record<Theme, string> = {
-    dark: '#072330',
-    light: '#dad3c6',
+    dark: '#091722',
+    light: '#f5f5f6',
 };
 
 export function isTheme(value: unknown): value is Theme {

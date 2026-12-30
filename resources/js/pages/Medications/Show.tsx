@@ -289,7 +289,7 @@ export default function MedicationShow({ medication, movements }: MedicationShow
                                 type="button"
                                 aria-pressed={activeTab === tab}
                                 onClick={() => setActiveTab(tab)}
-                                className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                                className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
                                     activeTab === tab
                                         ? 'bg-surface text-accent-text shadow-sm'
                                         : 'text-muted hover:text-ink'
