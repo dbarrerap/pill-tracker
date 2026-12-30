@@ -21,6 +21,10 @@ class SetLocale
     {
         $locale = $request->session()->get('locale');
 
+        if (! is_string($locale) || ! $this->locales->isSupported($locale)) {
+            $locale = $request->cookie('locale');
+        }
+
         if (is_string($locale) && $this->locales->isSupported($locale)) {
             App::setLocale($locale);
         }

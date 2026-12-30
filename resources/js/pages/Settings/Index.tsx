@@ -6,7 +6,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { AppLayout } from '../../layouts/AppLayout';
 import { useTranslation } from '../../lib/i18n';
 import { cardClass } from '../../lib/styles';
-import { applyTheme, getCurrentTheme, type Theme } from '../../lib/theme';
+import { applyTheme, getCurrentTheme, storeTheme, type Theme } from '../../lib/theme';
 
 const iconWrapClass =
     'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-text';
@@ -25,6 +25,7 @@ export default function SettingsIndex() {
             return;
         }
 
+        storeTheme(nextTheme);
         applyTheme(nextTheme);
         setTheme(nextTheme);
     };

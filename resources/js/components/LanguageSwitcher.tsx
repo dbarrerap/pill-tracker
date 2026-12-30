@@ -1,5 +1,6 @@
 import { router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
+import { storeLocale } from '../lib/preferences';
 import type { SharedProps } from '../types';
 
 export function LanguageSwitcher() {
@@ -17,6 +18,7 @@ export function LanguageSwitcher() {
             {},
             {
                 preserveScroll: true,
+                onSuccess: () => storeLocale(nextLocale),
                 onFinish: () => setProcessing(false),
             },
         );

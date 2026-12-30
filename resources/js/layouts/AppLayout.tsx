@@ -1,11 +1,30 @@
-import { Link, usePage } from '@inertiajs/react';
-import type { PropsWithChildren } from 'react';
+import { Link, router, usePage } from '@inertiajs/react';
+import { useEffect, type PropsWithChildren } from 'react';
 import { CheckCircleIcon, PillIcon } from '../components/Icons';
 import { MainNav } from '../components/MainNav';
+import { getStoredLocale, storeLocale } from '../lib/preferences';
 import type { SharedProps } from '../types';
 
 export function AppLayout({ children }: PropsWithChildren) {
-    const { translations, flash } = usePage<SharedProps>().props;
+    const { translations, flash, locale, supportedLocales } = usePage<SharedProps>().props;
+
+    useEffect(() => {
+        const storedLocale = getStoredLocale(supportedLocales);
+
+        if (storedLocale === null || storedLocale === locale) {
+            return;
+        }
+
+        router.post(
+            `/locale/${storedLocale}`,
+            {},
+            {
+                preserveScroll: true,
+                preserveState: false,
+                onSuccess: () => storeLocale(storedLocale),
+            },
+        );
+    }, [locale, supportedLocales]);
 
     return (
         <div className="flex min-h-screen flex-col bg-page text-ink transition-colors">

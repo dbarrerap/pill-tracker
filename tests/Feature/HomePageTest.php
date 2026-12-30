@@ -24,7 +24,8 @@ it('switches the web app to English and persists it in the session', function ()
     $this->from('/')
         ->post('/locale/en')
         ->assertRedirect('/')
-        ->assertSessionHas('locale', 'en');
+        ->assertSessionHas('locale', 'en')
+        ->assertCookie('locale', 'en');
 
     $this->get('/')
         ->assertOk()
@@ -51,4 +52,26 @@ it('ignores an unsupported locale stored in the session', function () {
         ->get('/')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page->where('locale', 'es'));
+});
+
+it('restores the locale from the saved language cookie without a session value', function () {
+    $this->withCookie('locale', 'en')
+        ->get('/')
+        ->assertOk()
+        ->assertSee('<html lang="en">', false)
+        ->assertInertia(fn (Assert $page) => $page->where('locale', 'en'));
+});
+
+it('ignores an unsupported language cookie', function () {
+    $this->withCookie('locale', 'fr')
+        ->get('/')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->where('locale', 'es'));
+});
+
+it('applies the saved theme from local storage before rendering', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee("var themeKey = 'pill-tracker:theme';", false)
+        ->assertSee('document.documentElement.dataset.theme = theme;', false);
 });

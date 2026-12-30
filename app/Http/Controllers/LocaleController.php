@@ -11,7 +11,7 @@ class LocaleController extends Controller
     public function __construct(protected LocaleResolver $locales) {}
 
     /**
-     * Persist the user's language preference for the current session.
+     * Persist the user's language preference for the session and future visits.
      */
     public function __invoke(Request $request, string $locale): RedirectResponse
     {
@@ -19,6 +19,6 @@ class LocaleController extends Controller
 
         $request->session()->put('locale', $locale);
 
-        return back();
+        return back()->withCookie(cookie('locale', $locale, 60 * 24 * 365 * 5));
     }
 }
