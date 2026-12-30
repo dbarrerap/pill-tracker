@@ -40,7 +40,7 @@ return [
     'nav' => [
         'aria_label' => 'Navegación principal',
         'home' => 'Inicio',
-        'medications' => 'Medicamentos',
+        'medications' => 'Pastillas',
         'weight' => 'Peso',
         'heart_rate' => 'Ritmo cardiaco',
         'vitals' => 'Signos vitales',

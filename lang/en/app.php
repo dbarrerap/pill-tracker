@@ -40,7 +40,7 @@ return [
     'nav' => [
         'aria_label' => 'Main navigation',
         'home' => 'Home',
-        'medications' => 'Medications',
+        'medications' => 'Pills',
         'weight' => 'Weight',
         'heart_rate' => 'Heart rate',
         'vitals' => 'Vital signs',
