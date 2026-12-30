@@ -45,6 +45,7 @@ return [
         'heart_rate' => 'Heart rate',
         'vitals' => 'Vital signs',
         'appointments' => 'Appointments',
+        'settings' => 'Settings',
     ],
     'dashboard' => [
         'low_stock_title' => 'Low stock',
@@ -222,6 +223,16 @@ return [
         'appointment_scheduled' => 'Appointment scheduled.',
         'appointment_updated' => 'Appointment updated.',
         'appointment_deleted' => 'Appointment deleted.',
+    ],
+    'settings' => [
+        'title' => 'Settings',
+        'subtitle' => 'Customize the application language and theme.',
+        'language_title' => 'Language',
+        'language_help' => 'Choose the interface language.',
+        'theme_title' => 'Theme',
+        'theme_help' => 'Choose how the application looks.',
+        'theme_light' => 'Light',
+        'theme_dark' => 'Dark',
     ],
     'language' => 'Language',
     'languages' => [

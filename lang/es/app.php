@@ -45,6 +45,7 @@ return [
         'heart_rate' => 'Ritmo cardiaco',
         'vitals' => 'Signos vitales',
         'appointments' => 'Citas',
+        'settings' => 'Ajustes',
     ],
     'dashboard' => [
         'low_stock_title' => 'Stock bajo',
@@ -222,6 +223,16 @@ return [
         'appointment_scheduled' => 'Cita agendada.',
         'appointment_updated' => 'Cita actualizada.',
         'appointment_deleted' => 'Cita eliminada.',
+    ],
+    'settings' => [
+        'title' => 'Ajustes',
+        'subtitle' => 'Personaliza el idioma y el tema de la aplicación.',
+        'language_title' => 'Idioma',
+        'language_help' => 'Elige el idioma de la interfaz.',
+        'theme_title' => 'Tema',
+        'theme_help' => 'Elige el aspecto de la aplicación.',
+        'theme_light' => 'Claro',
+        'theme_dark' => 'Oscuro',
     ],
     'language' => 'Idioma',
     'languages' => [

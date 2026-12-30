@@ -1,7 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import type { PropsWithChildren } from 'react';
 import { CheckCircleIcon, PillIcon } from '../components/Icons';
-import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { MainNav } from '../components/MainNav';
 import type { SharedProps } from '../types';
 
@@ -24,7 +23,6 @@ export function AppLayout({ children }: PropsWithChildren) {
                         </span>
                         <span className="truncate text-base font-bold tracking-tight">{translations.home.title}</span>
                     </Link>
-                    <LanguageSwitcher />
                 </header>
 
                 <MainNav />

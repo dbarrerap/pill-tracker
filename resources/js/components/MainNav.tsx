@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { CalendarIcon, HeartPulseIcon, HomeIcon, PillIcon } from './Icons';
+import { CalendarIcon, HeartPulseIcon, HomeIcon, PillIcon, SettingsIcon } from './Icons';
 import { useTranslation } from '../lib/i18n';
 
 const navItems = [
@@ -7,6 +7,7 @@ const navItems = [
     { href: '/medications', key: 'medications', sections: ['/medications'], Icon: PillIcon },
     { href: '/vitals', key: 'vitals', sections: ['/vitals', '/weight', '/heart-rate'], Icon: HeartPulseIcon },
     { href: '/appointments', key: 'appointments', sections: ['/appointments'], Icon: CalendarIcon },
+    { href: '/settings', key: 'settings', sections: ['/settings'], Icon: SettingsIcon },
 ] as const;
 
 function matchesSection(path: string, section: string): boolean {
@@ -47,7 +48,7 @@ export function MainNav() {
                 aria-label={t('nav.aria_label')}
                 className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.18)] backdrop-blur sm:hidden"
             >
-                <div className="mx-auto grid max-w-4xl grid-cols-4 gap-1 px-2 py-1.5">
+                <div className="mx-auto grid max-w-4xl grid-cols-5 gap-0.5 px-2 py-1.5">
                     {navItems.map((item) => {
                         const isActive = item.sections.some((section) => matchesSection(path, section));
                         const Icon = item.Icon;

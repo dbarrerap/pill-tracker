@@ -26,7 +26,7 @@ export function LanguageSwitcher() {
         <div
             role="group"
             aria-label={translations.language}
-            className="flex shrink-0 items-center gap-0.5 rounded-full border border-border bg-surface p-0.5 shadow-sm"
+            className="grid w-full gap-2 sm:grid-cols-2"
         >
             {supportedLocales.map((code) => {
                 const isActive = code === locale;
@@ -40,10 +40,10 @@ export function LanguageSwitcher() {
                         aria-pressed={isActive}
                         disabled={processing}
                         onClick={() => changeLocale(code)}
-                        className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-60 ${
+                        className={`flex items-center justify-center rounded-xl border px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-60 ${
                             isActive
-                                ? 'bg-accent text-accent-ink shadow-sm'
-                                : 'text-muted hover:bg-surface-muted hover:text-ink'
+                                ? 'border-accent bg-accent-soft text-accent-text'
+                                : 'border-border-strong bg-field text-muted hover:bg-surface-muted hover:text-ink'
                         }`}
                     >
                         {label}

@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MedicationController;
 use App\Http\Controllers\MedicationStockController;
+use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\VitalsController;
 use App\Http\Controllers\WeightController;
 use Illuminate\Support\Facades\Route;
@@ -27,3 +28,4 @@ Route::resource('heart-rate', HeartRateController::class)
     ->parameters(['heart-rate' => 'heartRateEntry']);
 Route::get('/vitals', VitalsController::class)->name('vitals.index');
 Route::resource('appointments', AppointmentController::class);
+Route::get('/settings', SettingsController::class)->name('settings.index');
