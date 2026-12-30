@@ -33,6 +33,7 @@ it('switches the web app to English and persists it in the session', function ()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Home')
             ->where('locale', 'en')
+            ->where('supportedLocales', ['es', 'en'])
             ->where('translations.home.eyebrow', 'Your health, organized')
             ->where('translations.home.tagline', 'Your treatment, under control.')
             ->where('translations.home.modules.medications.title', 'Medications')

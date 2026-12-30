@@ -8,6 +8,7 @@ uses(TestCase::class);
 beforeEach(function () {
     config([
         'app.locale' => 'es',
+        'app.base_locale' => 'es',
         'nativephp.supported_locales' => ['es', 'en'],
     ]);
 });
@@ -36,6 +37,7 @@ it('returns null when no device language is available', function (?string $devic
 it('always supports the base app locale', function () {
     config([
         'app.locale' => 'es',
+        'app.base_locale' => 'es',
         'nativephp.supported_locales' => ['en'],
     ]);
 
@@ -46,6 +48,13 @@ it('lists each configured locale once', function () {
     config(['nativephp.supported_locales' => ['en', 'es', 'es', '']]);
 
     expect(app(LocaleResolver::class)->supported())->toBe(['es', 'en']);
+});
+
+it('keeps the supported locale order stable when the active locale changes', function () {
+    app()->setLocale('en');
+
+    expect(config('app.locale'))->toBe('en')
+        ->and(app(LocaleResolver::class)->supported())->toBe(['es', 'en']);
 });
 
 it('checks whether a locale can be selected for the app', function (string $locale, bool $expected) {

@@ -13,7 +13,9 @@ class LocaleResolver
     {
         $locales = [];
 
-        foreach ([config('app.locale'), ...(array) config('nativephp.supported_locales', [])] as $locale) {
+        $baseLocale = config('app.base_locale', config('app.locale'));
+
+        foreach ([$baseLocale, ...(array) config('nativephp.supported_locales', [])] as $locale) {
             if (is_string($locale) && trim($locale) !== '' && ! in_array($locale, $locales, true)) {
                 $locales[] = $locale;
             }
