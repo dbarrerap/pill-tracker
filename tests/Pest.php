@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Sleep;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -16,6 +19,11 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
+    ->beforeEach(function () {
+        Http::preventStrayRequests();
+        Sleep::fake(syncWithCarbon: true);
+        Exceptions::fake();
+    })
     ->use(LazilyRefreshDatabase::class)
     ->in('Feature');
 

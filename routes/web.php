@@ -23,9 +23,12 @@ Route::post('/medications/{medication}/adjust', [MedicationStockController::clas
     ->name('medications.stock.adjust');
 
 Route::resource('weight', WeightController::class)
-    ->parameters(['weight' => 'weightEntry']);
+    ->parameters(['weight' => 'weightEntry'])
+    ->except(['show']);
 Route::resource('heart-rate', HeartRateController::class)
-    ->parameters(['heart-rate' => 'heartRateEntry']);
+    ->parameters(['heart-rate' => 'heartRateEntry'])
+    ->except(['show']);
 Route::get('/vitals', VitalsController::class)->name('vitals.index');
-Route::resource('appointments', AppointmentController::class);
+Route::resource('appointments', AppointmentController::class)
+    ->except(['show']);
 Route::get('/settings', SettingsController::class)->name('settings.index');

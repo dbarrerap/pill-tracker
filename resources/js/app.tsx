@@ -20,6 +20,7 @@ createInertiaApp({
 
         return page;
     },
+    // NativePHP's Vite plugin intercepts Axios so requests use the embedded PHP runtime.
     http: axiosAdapter(axios),
     setup({ el, App, props }) {
         createRoot(el).render(<App {...props} />);
